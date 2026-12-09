@@ -225,20 +225,15 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
     transition: transform 0.18s ease-out;
   }
 
-  /* 올리면 제목 */
+  /* 올리면 제목. 맨 왼쪽과 맨 오른쪽 칸은 격자 안쪽으로 연다 */
   .tip {
+    --tip-left: 50%;
+    --tip-x: -50%;
+    --tip-y: 3px;
     display: none;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .tip {
-      display: block;
-    }
-  }
-
-  .tip {
     position: absolute;
-    left: 50%;
+    left: var(--tip-left);
+    right: auto;
     bottom: calc(100% + 6px);
     z-index: 5;
     width: max-content;
@@ -253,34 +248,50 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
     text-align: center;
     opacity: 0;
     pointer-events: none;
-    transform: translate(-50%, 3px);
+    transform: translate(var(--tip-x), var(--tip-y));
     transition:
       opacity 0.15s ease-out,
       transform 0.15s ease-out;
   }
 
-  /* 맨 왼쪽과 맨 오른쪽 칸의 제목은 격자 안쪽으로 연다 */
   .book:nth-child(7n + 1) .tip {
-    left: 0;
-    transform: translate(0, 3px);
+    --tip-left: 0;
+    --tip-x: 0;
   }
 
   .book:nth-child(7n) .tip {
-    left: auto;
+    --tip-left: auto;
+    --tip-x: 0;
     right: 0;
-    transform: translate(0, 3px);
+  }
+
+  @media (max-width: 640px) {
+    .book:nth-child(n) .tip {
+      --tip-left: 50%;
+      --tip-x: -50%;
+      right: auto;
+    }
+
+    .book:nth-child(5n + 1) .tip {
+      --tip-left: 0;
+      --tip-x: 0;
+    }
+
+    .book:nth-child(5n) .tip {
+      --tip-left: auto;
+      --tip-x: 0;
+      right: 0;
+    }
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .book:nth-child(7n + 1):hover .tip,
-    .book:nth-child(7n):hover .tip {
-      opacity: 1;
-      transform: translate(0, 0);
+    .tip {
+      display: block;
     }
 
     .book:hover .tip {
+      --tip-y: 0;
       opacity: 1;
-      transform: translate(-50%, 0);
     }
 
     .book.reviewed:hover a.cover {
