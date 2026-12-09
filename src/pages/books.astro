@@ -211,10 +211,13 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
     line-height: 1.3;
   }
 
-  /* 리뷰 없는 책은 옅게 */
+  /* 리뷰 없는 책은 바랜 흑백. 대비를 눌러 표지마다 진하기가 달라도 비슷한 연회색이 된다 */
   .book:not(.reviewed) .cover {
-    opacity: 0.55;
-    filter: grayscale(0.6);
+    box-shadow: none;
+  }
+
+  .book:not(.reviewed) .cover img {
+    filter: grayscale(1) contrast(0.3) brightness(1.35);
   }
 
   .book:not(.reviewed) .cover::after {
