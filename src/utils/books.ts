@@ -9,13 +9,6 @@ export interface Book {
   pages: number | null
 }
 
-export interface HeatmapCell {
-  year: number
-  month: number
-  count: number
-  books: Book[]
-}
-
 export interface YearGroup {
   year: number
   books: Book[]
@@ -42,30 +35,6 @@ export function loadBooks(): Book[] {
   const csvPath = path.resolve('./src/data/books.csv')
   const csv = fs.readFileSync(csvPath, 'utf-8')
   return parseCSV(csv).sort((a, b) => b.year - a.year || b.month - a.month || a.title.localeCompare(b.title))
-}
-
-export function getHeatmapData(books: Book[]): { cells: Map<string, HeatmapCell>; years: number[] } {
-  const cells = new Map<string, HeatmapCell>()
-  const yearSet = new Set<number>()
-
-  for (const book of books) {
-    yearSet.add(book.year)
-    const key = `${book.year}-${String(book.month).padStart(2, '0')}`
-    const existing = cells.get(key)
-    if (existing) {
-      existing.count++
-      existing.books.push(book)
-    } else {
-      cells.set(key, { year: book.year, month: book.month, count: 1, books: [book] })
-    }
-  }
-
-  const currentYear = new Date().getFullYear()
-  const minYear = Math.min(...yearSet, currentYear)
-  const years: number[] = []
-  for (let y = currentYear; y >= minYear; y--) years.push(y)
-
-  return { cells, years }
 }
 
 export function getBooksByYear(books: Book[]): YearGroup[] {

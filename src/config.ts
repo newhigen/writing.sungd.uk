@@ -12,7 +12,7 @@ export const themeConfig: ThemeConfig = {
 
   // GENERAL SETTINGS ////////////////////////////////////////////////////////////////////////////////////
   general: {
-    contentWidth: '53.5rem', // Content area width (13rem 차림표·독서 기록 + 2.5rem + 38rem 본문)
+    contentWidth: '44rem', // 종이 한 장 폭 (좌우 여백 3.5rem 씩 + 37rem 본문)
     centeredLayout: true, // Use centered layout (false for left-aligned)
     themeToggle: true, // Show theme toggle button (uses system theme by default)
     postListDottedDivider: true, // Show dotted divider in post list

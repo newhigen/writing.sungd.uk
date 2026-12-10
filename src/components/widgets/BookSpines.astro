@@ -1,0 +1,147 @@
+---
+import { loadBooks } from '@/utils/books'
+import colors from '@/data/book-colors.json'
+
+// 달마다 읽은 책을 세워 꽂은 책장. 한 해가 한 줄, 책 높이는 쪽수만큼
+interface Props {
+  since: number
+}
+
+const { since } = Astro.props
+const books = loadBooks().filter((b) => b.year >= since)
+const years = [...new Set(books.map((b) => b.year))].sort((a, b) => b - a)
+const months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+const palette = ['#2f6b66', '#b5573f', '#d4a13f', '#6b82a8', '#8b6f9f', '#7d8f57', '#cf8f8a', '#3e4a5e']
+const hash = (s: string) => [...s].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7)
+const colorOf = (title: string) => (colors as Record<string, string>)[title] ?? palette[hash(title) % palette.length]
+const heightOf = (pages: number | null) => (9 + (Math.min(pages ?? 250, 520) / 520) * 9).toFixed(1)
+---
+
+<div class="shelf">
+  {
+    years.map((year) => {
+      const ys = books.filter((b) => b.year === year)
+      return (
+        <>
+          <span class="y">{year}</span>
+          {months.map((m) => (
+            <span class:list={['col', { l: m <= 3, r: m >= 10 }]}>
+              {ys
+                .filter((b) => b.month === m)
+                .map((b) => {
+                  const title = b.title || b.englishTitle
+                  return (
+                    <i class="b" style={`background:${colorOf(title)};height:${heightOf(b.pages)}px`} data-t={title} />
+                  )
+                })}
+            </span>
+          ))}
+          <span class="n">{ys.length}</span>
+        </>
+      )
+    })
+  }
+  <span></span>
+  {months.map((m) => <span class="m">{m}</span>)}
+  <span></span>
+</div>
+
+<style>
+  .shelf {
+    display: grid;
+    grid-template-columns: auto repeat(12, minmax(0, 1fr)) auto;
+    align-items: end;
+    column-gap: 0.4rem;
+    row-gap: 0.55rem;
+    font-family: var(--num);
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+
+  .y {
+    padding-right: 0.8rem;
+    color: var(--accent);
+  }
+
+  .n {
+    padding-left: 0.6rem;
+    color: var(--text-tertiary);
+  }
+
+  .col {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 1px;
+    min-width: 0;
+  }
+
+  .b {
+    position: relative;
+    flex: none;
+    width: 3px;
+    opacity: 0.9;
+  }
+
+  .b:hover {
+    opacity: 1;
+  }
+
+  /* 밤 종이에선 어두운 표지 색이 묻히니 조금 밝힌다 */
+  :global(html.dark) .b {
+    filter: brightness(1.35);
+  }
+
+  /* 올리면 제목. 양 끝 달은 말풍선을 안쪽으로 붙여 종이 밖으로 안 나가게 */
+  @media (hover: hover) and (pointer: fine) {
+    .b:hover::after {
+      content: attr(data-t);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 6px);
+      transform: translateX(-50%);
+      z-index: 9;
+      padding: 3px 7px;
+      white-space: nowrap;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      line-height: 1.4;
+      background: var(--text-primary);
+      color: var(--bg);
+    }
+
+    .col.l .b:hover::after {
+      left: -4px;
+      transform: none;
+    }
+
+    .col.r .b:hover::after {
+      left: auto;
+      right: -4px;
+      transform: none;
+    }
+  }
+
+  .m {
+    width: 100%;
+    padding-top: 0.35rem;
+    text-align: center;
+    font-size: 0.65rem;
+    color: var(--text-tertiary);
+    box-shadow: inset 0 1px 0 var(--text-primary);
+  }
+
+  @media (max-width: 430px) {
+    .shelf {
+      column-gap: 0.2rem;
+    }
+
+    .y {
+      padding-right: 0.5rem;
+    }
+
+    .n {
+      padding-left: 0.35rem;
+    }
+  }
+</style>
