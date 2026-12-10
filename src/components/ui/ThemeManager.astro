@@ -3,17 +3,19 @@
   It is injected into the <head> of the document before the main stylesheets are loaded.
 -->
 <style is:inline>
-  /* global.css 의 --bg 와 같은 값이어야 한다. 페이지 이동 때 이 블록이 본 스타일시트 뒤로 옮겨져 이긴다 */
+  /* global.css 의 --bg, --desk 와 같은 값이어야 한다. 페이지 이동 때 이 블록이 본 스타일시트 뒤로 옮겨져 이긴다 */
   :root {
-    --bg: #fcfbf9;
+    --bg: #fbf8f0;
+    --desk: #cfc8b8;
   }
 
   html.dark {
-    --bg: #1b1917;
+    --bg: #22201c;
+    --desk: #121110;
   }
 
   html {
-    background-color: var(--bg);
+    background-color: var(--desk);
     color-scheme: light;
   }
 

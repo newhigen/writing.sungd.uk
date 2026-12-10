@@ -1,59 +1,43 @@
 ---
 import IndexLayout from '@/layouts/IndexLayout.astro'
-import BookStacks from '@/components/widgets/BookStacks.astro'
+import BookSpines from '@/components/widgets/BookSpines.astro'
 import HomeSentences from '@/components/home/HomeSentences.astro'
 import { themeConfig } from '@/config'
-import { loadBooks } from '@/utils/books'
 import { getSortedFilteredPosts } from '@/utils/draft'
 
 const posts = await getSortedFilteredPosts()
-const bookCount = loadBooks().length
 ---
 
 <IndexLayout title={themeConfig.site.title} description={themeConfig.site.description}>
   <section class="reading" slot="aside">
-    <h2 class="reading-head">
-      <a href="/books">독서 기록</a>
-      <em>{bookCount}권</em>
-    </h2>
-    <BookStacks compact />
+    <h2 class="cmd"><span>$</span> <a href="/books">books --since 2025</a></h2>
+    <BookSpines since={2025} />
   </section>
-  <HomeSentences posts={posts} lead={0} tail={30} />
+  <h2 class="cmd"><span>$</span> ls -t posts/</h2>
+  <HomeSentences posts={posts} tail={30} />
 </IndexLayout>
 
 <style>
-  /* 폰에선 최근 두 해만 */
-  @media (max-width: 640px) {
-    .reading :global(.bs-row:nth-child(n + 3):not(.bs-months)) {
-      display: none;
-    }
-  }
-
-  .reading-head {
-    margin: 0 0 0.75rem;
-    display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
+  .cmd {
+    margin: 0 0 0.9rem;
+    font-family: var(--num);
     font-size: 0.8125rem;
-    font-weight: var(--font-weight-bold);
-  }
-
-  .reading-head a {
-    font-family: var(--head);
-    color: var(--text-primary);
-    text-decoration: none;
-  }
-
-  .reading-head a:hover {
+    font-weight: 600;
     color: var(--accent);
   }
 
-  .reading-head em {
-    font-style: normal;
-    font-size: 0.7rem;
-    font-weight: var(--font-weight-regular);
-    color: var(--text-secondary);
-    font-family: var(--num);
-    font-variant-numeric: tabular-nums;
+  .cmd span {
+    margin-right: 0.2rem;
+    font-weight: 400;
+    color: var(--text-primary);
+  }
+
+  .cmd a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .cmd a:hover {
+    text-decoration: underline;
   }
 </style>

@@ -6,11 +6,12 @@
   --content-width: 25rem;
 
   /* Typography */
-  --head: 'BookkMyungjo', 'Gowun Batang', 'Noto Serif KR', serif;
-  --num: 'Wanted Sans Variable', 'Wanted Sans', 'Pretendard Variable', Pretendard, sans-serif;
-  --sans: 'MaruBuri', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, serif;
+  /* 타자기 원고: 명령어와 날짜는 Geist Mono, 글은 Pretendard (sungd.uk 과 같은 짝) */
+  --head: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  --num: 'Geist Mono', 'Pretendard Variable', Pretendard, monospace;
+  --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
   --serif: Besley, Baskerville, Georgia, 'Times New Roman', Times, serif;
-  --mono: 'JetBrains Mono', 'SF Mono', SFMono-Regular, monospace;
+  --mono: 'Geist Mono', 'JetBrains Mono', 'SF Mono', SFMono-Regular, monospace;
 
   --font-size-s: 0.8125rem;
   --font-size-m: 1.0625rem;
@@ -24,13 +25,17 @@
   --spacing-m: 0;
 
   /* Light Mode Colors (Default) */
-  --accent: #1f5f5b;
-  --bg: #fcfbf9;
-  --text-primary: #1f1d1a;
-  --text-secondary: #77716a;
-  --text-tertiary: #948b7f;
-  --border: #e6e1d8;
-  --selection: rgba(31, 95, 91, 0.15);
+  --accent: #2b5fd9;
+  --bg: #fbf8f0;
+  --desk: #cfc8b8;
+  --paper-dot: rgba(120, 100, 60, 0.05);
+  --paper-shadow: 0 1px 0 #e9e3d4, 0 18px 40px rgba(60, 45, 20, 0.25);
+  --memo: #f2d873;
+  --text-primary: #26231f;
+  --text-secondary: #6f675a;
+  --text-tertiary: #8a8170;
+  --border: #e4dccb;
+  --selection: rgba(43, 95, 217, 0.15);
   --code-bg: rgba(31, 29, 26, 0.05);
   --mark: #ece5c4;
 
@@ -50,13 +55,17 @@
 
 /* Light Mode (Explicit) */
 html.light {
-  --accent: #1f5f5b;
-  --bg: #fcfbf9;
-  --text-primary: #1f1d1a;
-  --text-secondary: #77716a;
-  --text-tertiary: #948b7f;
-  --border: #e6e1d8;
-  --selection: rgba(31, 95, 91, 0.15);
+  --accent: #2b5fd9;
+  --bg: #fbf8f0;
+  --desk: #cfc8b8;
+  --paper-dot: rgba(120, 100, 60, 0.05);
+  --paper-shadow: 0 1px 0 #e9e3d4, 0 18px 40px rgba(60, 45, 20, 0.25);
+  --memo: #f2d873;
+  --text-primary: #26231f;
+  --text-secondary: #6f675a;
+  --text-tertiary: #8a8170;
+  --border: #e4dccb;
+  --selection: rgba(43, 95, 217, 0.15);
   --code-bg: rgba(31, 29, 26, 0.05);
   --mark: #ece5c4;
 
@@ -76,13 +85,17 @@ html.light {
 
 /* Dark Mode (Explicit) */
 html.dark {
-  --accent: #7fc4bd;
-  --bg: #1b1917;
-  --text-primary: #e8e3da;
-  --text-secondary: #8f887d;
-  --text-tertiary: #7a7368;
-  --border: #2e2a26;
-  --selection: rgba(127, 196, 189, 0.2);
+  --accent: #86a8ff;
+  --bg: #22201c;
+  --desk: #121110;
+  --paper-dot: rgba(255, 240, 210, 0.035);
+  --paper-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  --memo: #c9ac45;
+  --text-primary: #e8e1d1;
+  --text-secondary: #a59b88;
+  --text-tertiary: #8a8170;
+  --border: #34302a;
+  --selection: rgba(134, 168, 255, 0.2);
   --code-bg: rgba(255, 255, 255, 0.05);
   --mark: #4d4a2e;
 
@@ -101,7 +114,7 @@ html.dark {
 }
 
 html {
-  background-color: var(--bg);
+  background-color: var(--desk);
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
   overscroll-behavior-y: contain;
@@ -133,6 +146,17 @@ body {
   overflow-wrap: break-word;
 }
 
+/* 책상 위 원고 한 장 */
+body[data-centered='true'] {
+  margin: 2.5rem auto 3rem;
+  min-height: calc(100vh - 5.5rem);
+  padding: 3.25rem 3.5rem 2.5rem;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--paper-dot) 1px, transparent 1px);
+  background-size: 5px 5px;
+  box-shadow: var(--paper-shadow);
+}
+
 @media (max-width: 768px) {
   body {
     padding-block: 1.25rem 1.35rem;
@@ -141,7 +165,9 @@ body {
 
   body[data-centered='true'] {
     margin: 0 auto;
-    padding-inline: 1.35rem;
+    min-height: 100vh;
+    padding: 1.5rem 1.35rem 1.35rem;
+    box-shadow: none;
   }
 }
 
@@ -160,7 +186,7 @@ body {
 
   body[data-centered='true'] {
     margin: 0 auto;
-    padding-inline: 0.875rem;
+    padding: 1.1rem 1rem 1rem;
   }
 }
 
@@ -188,10 +214,6 @@ body {
 
 body[data-width] {
   max-width: var(--content-width);
-}
-
-body[data-centered='true'] {
-  margin: 0 auto;
 }
 
 main {
