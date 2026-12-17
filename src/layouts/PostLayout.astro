@@ -16,10 +16,12 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 import KindTitle from '@/components/ui/KindTitle.astro'
 
 import { themeConfig } from '@/config'
+import covers from '@/data/book-covers.json'
 
-const { title, pubDate, toc, category, more = [] } = Astro.props as PostLayoutProps
+const { title, pubDate, toc, category, byline, more = [] } = Astro.props as PostLayoutProps
 
 const postSlug = Astro.url.pathname.split('/').filter(Boolean).pop() || ''
+const cover = byline ? (covers as Record<string, string>)[title] : undefined
 const ogImage = `/open-graph/${postSlug}.png`
 ---
 
@@ -34,10 +36,14 @@ const ogImage = `/open-graph/${postSlug}.png`
     <div class="post-container">
       <div class="prose">
         {themeConfig.post.toc && <PostToc toc={toc ?? []} placement="margin" />}
-        <div class="title">
-          <h1><KindTitle title={title} review={category === '책'} /></h1>
-          <div class="date">
-            <time datetime={pubDate.toISOString()}>{pubDate.toISOString().slice(0, 10).replaceAll('-', '.')}</time>
+        <div class:list={['title', { 'with-cover': cover }]}>
+          {cover && <img class="title-cover" src={cover} alt="" referrerpolicy="no-referrer" />}
+          <div>
+            <h1><KindTitle title={title} review={category === '책'} /></h1>
+            {byline && <div class="byline">{byline}</div>}
+            <div class="date">
+              <time datetime={pubDate.toISOString()}>{pubDate.toISOString().slice(0, 10).replaceAll('-', '.')}</time>
+            </div>
           </div>
         </div>
         {themeConfig.post.toc && <PostToc toc={toc ?? []} placement="inline" />}
@@ -83,6 +89,32 @@ const ogImage = `/open-graph/${postSlug}.png`
     display: flex;
     flex-direction: column;
     flex: 1;
+  }
+
+  .title.with-cover {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .title-cover {
+    display: block;
+    flex: none;
+    width: 78px;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: 0 2px 8px rgba(60, 45, 20, 0.3);
+  }
+
+  .with-cover h1 {
+    margin: 0;
+  }
+
+  .byline {
+    margin: 0.2rem 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
   }
 
   .title .date {

@@ -724,3 +724,112 @@ sup.relatable {
   vertical-align: super;
   margin-left: 0.15em;
 }
+
+/* 서평 카드: 칸마다 이름과 내용. 칸 안엔 문장, 조각(.chips), 중첩 목록을 둔다 */
+.prose .book-card {
+  --card: #fffdf6;
+  --chip: #e3eafb;
+  --chip-text: #1f439f;
+  --key: #f7e07f;
+  margin: 0;
+  padding: 0.35rem 1.6rem;
+  background: var(--card);
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(60, 45, 20, 0.18);
+}
+
+html.dark .prose .book-card {
+  --card: #2b2823;
+  --chip: #2c3a5e;
+  --chip-text: #c3d3ff;
+  --key: #6b5a22;
+}
+
+.prose .book-card > div {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: 0.8rem 0;
+}
+
+.prose .book-card > div + div {
+  border-top: 1px solid var(--border);
+}
+
+.prose .book-card dt {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.prose .book-card dd {
+  margin: 0;
+}
+
+.prose .book-card small {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+.prose .book-card small * {
+  font-size: inherit;
+}
+
+.prose .chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.prose .chips b {
+  padding: 0.5rem 0.8rem;
+  border-radius: 7px;
+  background: var(--chip);
+  color: var(--chip-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.prose .chips b.key {
+  background: var(--key);
+  color: var(--text-primary);
+}
+
+.prose .chips span {
+  color: var(--text-secondary);
+}
+
+.prose .book-card dd > ul {
+  margin: 0 0 0 0.85rem;
+}
+
+.prose .book-card dd > ul > li::before {
+  background-color: var(--accent);
+}
+
+@media (max-width: 430px) {
+  .prose .book-card {
+    padding: 0.2rem 1rem;
+  }
+
+  .prose .book-card > div {
+    grid-template-columns: 4.6rem minmax(0, 1fr);
+  }
+
+  .prose .chips {
+    gap: 5px;
+  }
+
+  .prose .chips b {
+    padding: 0.45rem 0.6rem;
+    font-size: 0.875rem;
+  }
+
+  .prose .chips span {
+    font-size: 0.8125rem;
+  }
+}
