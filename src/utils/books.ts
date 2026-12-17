@@ -34,7 +34,8 @@ function parseCSV(csv: string): Book[] {
 export function loadBooks(): Book[] {
   const csvPath = path.resolve('./src/data/books.csv')
   const csv = fs.readFileSync(csvPath, 'utf-8')
-  return parseCSV(csv).sort((a, b) => b.year - a.year || b.month - a.month || a.title.localeCompare(b.title))
+  // 같은 달 안에서는 books.csv 에 적힌 순서(늦게 읽은 책이 위)를 지킨다
+  return parseCSV(csv).sort((a, b) => b.year - a.year || b.month - a.month)
 }
 
 export function getBooksByYear(books: Book[]): YearGroup[] {
@@ -49,7 +50,7 @@ export function getBooksByYear(books: Book[]): YearGroup[] {
     .sort(([a], [b]) => b - a)
     .map(([year, books]) => ({
       year,
-      books: books.sort((a, b) => b.month - a.month || a.title.localeCompare(b.title)),
+      books: books.sort((a, b) => b.month - a.month),
       total: books.length
     }))
 }

@@ -28,6 +28,7 @@ const heightOf = (pages: number | null) => (9 + (Math.min(pages ?? 250, 520) / 5
             <span class:list={['col', { l: m <= 3, r: m >= 10 }]}>
               {ys
                 .filter((b) => b.month === m)
+                .reverse() // 왼쪽부터 읽은 순서로
                 .map((b) => {
                   const title = b.title || b.englishTitle
                   return (
