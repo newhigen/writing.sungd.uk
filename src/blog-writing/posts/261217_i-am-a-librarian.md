@@ -1,14 +1,14 @@
 ---
 pubDate: 2026-12-17
-title: 사서가 말하는 사서
-slug: librarian-on-librarians
+title: 나는 도서관 사서입니다
+slug: i-am-a-librarian
 featured: false
 draft: false
 tags:
   - 독서
 description: ''
 category: 책
-byline: 이용훈 외, 부키
+byline: 홍은자, 푸른들녘
 ---
 
 <dl class="book-card">
