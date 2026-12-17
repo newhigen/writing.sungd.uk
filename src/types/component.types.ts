@@ -12,6 +12,7 @@ export interface PostLayoutProps {
   pubDate: Date
   image?: string
   category?: string
+  byline?: string
   readingTime?: ReadingTime
   toc?: TOCItem[]
 }

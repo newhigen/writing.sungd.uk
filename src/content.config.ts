@@ -12,7 +12,9 @@ const posts = defineCollection({
       pubDate: z.coerce.date(),
       image: z.string().optional(),
       tags: z.array(z.string()).optional(),
-      category: z.string().optional()
+      category: z.string().optional(),
+      // 서평: 지은이와 출판사. 적으면 제목 옆에 표지가 선다
+      byline: z.string().optional()
     })
 })
 
