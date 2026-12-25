@@ -3,7 +3,7 @@ import '@/styles/global.css'
 import BaseHead from '@/components/layout/BaseHead.astro'
 import DrawerFrame from '@/components/layout/DrawerFrame.astro'
 import BaseLayout from '@/layouts/BaseLayout.astro'
-import { loadBooks, getBooksByYear } from '@/utils/books'
+import { loadBooks, getBooksByYear, type BookFormat } from '@/utils/books'
 import { getCollection } from 'astro:content'
 import { themeConfig } from '@/config'
 import covers from '@/data/book-covers.json'
@@ -30,8 +30,12 @@ function findPostUrl(bookTitle: string): string | null {
   return postTitleMap.get(normalized) ?? null
 }
 
+const formatNames: Record<BookFormat, string> = { audio: '오디오북', ebook: '전자책', paper: '종이책' }
+const formats = Object.keys(formatNames) as BookFormat[]
+
 interface BookEntry {
   title: string
+  format: BookFormat
   cover: string | null
   postUrl: string | null
 }
@@ -39,6 +43,7 @@ interface BookEntry {
 const yearSections = yearGroups.map((group) => {
   const entries: BookEntry[] = group.books.map((book) => ({
     title: book.title,
+    format: book.format,
     cover: coverMap[book.title] ?? null,
     postUrl: findPostUrl(book.title)
   }))
@@ -46,6 +51,9 @@ const yearSections = yearGroups.map((group) => {
     year: group.year,
     total: group.total,
     reviewed: entries.filter((e) => e.postUrl).length,
+    formatCounts: formats
+      .map((f) => ({ name: formatNames[f], count: entries.filter((e) => e.format === f).length }))
+      .filter((f) => f.count > 0),
     entries
   }
 })
@@ -55,7 +63,10 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
 <BaseLayout title={`독서 기록 · ${themeConfig.site.title}`} description="독서 기록" type="page">
   <BaseHead title={`독서 기록 · ${themeConfig.site.title}`} description="독서 기록" slot="head" />
   <DrawerFrame active="독서 기록">
-    <h1 class="page-title">독서 기록 <em>{books.length}권 · 리뷰 {reviewedTotal}편</em></h1>
+    <div class="page-head">
+      <h1 class="page-title">독서 기록 <em>{books.length}권 · 리뷰 {reviewedTotal}편</em></h1>
+      <button class="format-toggle" type="button" aria-pressed="false" data-format-toggle>읽은 방식</button>
+    </div>
     {
       yearSections.map((section) => (
         <section class="year-section">
@@ -63,6 +74,13 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
             <span class="year-name">{section.year}</span>
             <span class="year-count">
               {section.total}권{section.reviewed > 0 && ` · 리뷰 ${section.reviewed}`}
+            </span>
+            <span class="format-count">
+              {section.formatCounts.map((f) => (
+                <span>
+                  {f.name} {f.count}
+                </span>
+              ))}
             </span>
           </h2>
           <ul class="covers">
@@ -72,15 +90,24 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
               ) : (
                 <span class="blank">{entry.title}</span>
               )
+              const player = entry.format === 'audio' && (
+                <svg class="player" viewBox="0 0 100 34" aria-hidden="true">
+                  <path class="track" d="M12 7H88" />
+                  <path class="played" d="M12 7H46" />
+                  <path class="play" d="M43 15.5L60 24L43 32.5Z" />
+                </svg>
+              )
               return (
-                <li class:list={['book', { reviewed: entry.postUrl }]}>
+                <li class:list={['book', entry.format, { reviewed: entry.postUrl }]}>
                   {entry.postUrl ? (
                     <a href={entry.postUrl} class="cover" aria-label={entry.title}>
                       {face}
+                      {player}
                     </a>
                   ) : (
                     <span class="cover" aria-label={entry.title}>
                       {face}
+                      {player}
                     </span>
                   )}
                   {entry.postUrl && <span class="memo" aria-hidden="true" />}
@@ -97,9 +124,48 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
   </DrawerFrame>
 </BaseLayout>
 
+<script>
+  // 기본은 표지만. 누르면 전자책은 단말기, 오디오북은 재생 화면 모양이 된다
+  document.addEventListener('astro:page-load', () => {
+    const toggle = document.querySelector<HTMLButtonElement>('[data-format-toggle]')
+    toggle?.addEventListener('click', () => {
+      toggle.setAttribute('aria-pressed', String(toggle.getAttribute('aria-pressed') !== 'true'))
+    })
+  })
+</script>
+
 <style>
-  .page-title {
+  .page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
     margin: 0 0 0.75rem;
+  }
+
+  .format-toggle {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0 0.85rem;
+    border: 0;
+    border-radius: 0.45rem;
+    background: var(--border);
+    color: var(--text-primary);
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .format-toggle[aria-pressed='true'] {
+    background: var(--text-primary);
+    color: var(--bg);
+  }
+
+  .page-title {
+    margin: 0;
     font-family: var(--head);
     font-size: var(--font-size-m);
     font-weight: var(--font-weight-bold);
@@ -118,7 +184,14 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
   }
 
   .year-section {
+    --device: #34322f;
+    --player-bg: #fffdf8;
     margin-top: 2rem;
+  }
+
+  :global(html.dark) .year-section {
+    --device: #57524a;
+    --player-bg: #2d2a25;
   }
 
   .year-heading {
@@ -142,6 +215,24 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
     color: var(--text-tertiary);
     font-family: var(--num);
     font-variant-numeric: tabular-nums;
+  }
+
+  .format-count {
+    display: none;
+    flex-wrap: wrap;
+    gap: 0 0.8rem;
+    font-size: var(--font-size-s);
+    font-weight: var(--font-weight-light);
+    color: var(--text-tertiary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .page-head:has([aria-pressed='true']) ~ .year-section .year-count {
+    display: none;
+  }
+
+  .page-head:has([aria-pressed='true']) ~ .year-section .format-count {
+    display: flex;
   }
 
   /* 표지 격자: 아래쪽을 맞춰 세운다 */
@@ -221,6 +312,76 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
 
   .book:not(.reviewed) .cover::after {
     display: none;
+  }
+
+  .player {
+    display: none;
+  }
+
+  /* 읽은 방식을 켜면: 전자책은 단말기 */
+  .page-head:has([aria-pressed='true']) ~ .year-section .ebook .cover {
+    padding: 6% 6% 15%;
+    border-radius: 6px;
+    background: var(--device);
+    opacity: 1;
+    box-shadow: 0 1px 3px rgba(40, 30, 20, 0.3);
+  }
+
+  .page-head:has([aria-pressed='true']) ~ .year-section .ebook .cover::after {
+    display: block;
+    inset: auto 43% 5%;
+    height: 3px;
+    border-radius: 2px;
+    background: #a39d93;
+  }
+
+  .page-head:has([aria-pressed='true']) ~ .year-section .ebook img {
+    border-radius: 1px;
+    opacity: 0.85;
+  }
+
+  /* 오디오북은 재생 화면 */
+  .page-head:has([aria-pressed='true']) ~ .year-section .audio .cover {
+    padding: 7% 7% 5%;
+    border-radius: 8px;
+    background: var(--player-bg);
+    opacity: 1;
+    box-shadow: inset 0 0 0 1.5px var(--text-primary);
+  }
+
+  .page-head:has([aria-pressed='true']) ~ .year-section .audio .cover::after {
+    display: none;
+  }
+
+  .page-head:has([aria-pressed='true']) ~ .year-section .audio img {
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  .page-head:has([aria-pressed='true']) ~ .year-section .player {
+    display: block;
+    width: 100%;
+    margin-top: 6%;
+  }
+
+  .player path {
+    fill: none;
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+
+  .player .track {
+    stroke: var(--text-tertiary);
+    opacity: 0.4;
+  }
+
+  .player .played {
+    stroke: var(--accent);
+  }
+
+  .player .play {
+    fill: var(--text-primary);
   }
 
   /* 리뷰 쓴 책은 위로 노란 메모지가 비죽 나온다 */

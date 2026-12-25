@@ -1,12 +1,15 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
+export type BookFormat = 'audio' | 'ebook' | 'paper'
+
 export interface Book {
   title: string
   englishTitle: string
   year: number
   month: number
   pages: number | null
+  format: BookFormat
 }
 
 export interface YearGroup {
@@ -26,7 +29,10 @@ function parseCSV(csv: string): Book[] {
       const year = parseInt(cols[2] ?? '', 10)
       const month = parseInt(cols[3] ?? '', 10)
       const pages = parseInt(cols[4] ?? '', 10) || null
-      return { title, englishTitle, year, month, pages }
+      // 읽은 방식. 비어 있으면 종이책
+      const raw = (cols[7] ?? '').trim()
+      const format: BookFormat = raw === 'audio' || raw === 'ebook' ? raw : 'paper'
+      return { title, englishTitle, year, month, pages, format }
     })
     .filter((b) => (b.title || b.englishTitle) && b.year && b.month)
 }
