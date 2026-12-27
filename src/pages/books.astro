@@ -137,6 +137,7 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
                   </div>
                   <span class="tip" aria-hidden="true">
                     {entry.title}
+                    {entry.postUrl && <span class="open">서평 읽기 →</span>}
                   </span>
                 </li>
               )
@@ -186,25 +187,30 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
       volume.addEventListener('animationend', flatten)
       volume.addEventListener('transitionend', flatten)
 
-      let mouse = false
-      let press = 0
       book.addEventListener('pointerenter', (e) => {
-        mouse = e.pointerType === 'mouse'
-        if (mouse) pick(book)
+        if (e.pointerType === 'mouse') pick(book)
       })
-      book.addEventListener('pointerleave', () => {
-        if (mouse) pick(null)
+      book.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'mouse') pick(null)
       })
-      // 리뷰 쓴 책은 글로 넘어가니 누르는 순간부터 돈다. 살짝 기다려 화면을 미는 손가락은 거른다
-      book.addEventListener('pointerdown', () => {
-        if (!mouse && book.matches('.reviewed')) press = window.setTimeout(() => pick(book), 60)
+
+      // 손가락은 한 번 누르면 돌고, 리뷰 쓴 책은 한 번 더 누르면 글이 열린다. 키보드는 바로 연다
+      let touch = false
+      book.addEventListener('pointerdown', (e) => {
+        touch = e.pointerType !== 'mouse'
       })
-      book.addEventListener('pointercancel', () => {
-        clearTimeout(press)
-        if (book === picked) pick(null)
-      })
-      book.addEventListener('click', () => {
-        if (!mouse) pick(book === picked && !book.matches('.reviewed') ? null : book)
+      book.addEventListener('click', (e) => {
+        if (!touch) return
+        touch = false
+        const link = book.querySelector<HTMLAnchorElement>('a.cover')
+        if (book !== picked) {
+          e.preventDefault()
+          pick(book)
+        } else if (!link) {
+          pick(null)
+        } else if (!link.contains(e.target as Node)) {
+          link.click()
+        }
       })
     })
     document.querySelector('.page-head')?.parentElement?.addEventListener('click', (e) => {
@@ -677,6 +683,22 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
 
   .reviewed .tip {
     bottom: calc(100% + 16px);
+  }
+
+  .open {
+    display: none;
+  }
+
+  /* 폰에서는 제목 아래에 글을 여는 줄을 둔다. 말풍선을 눌러도 열린다 */
+  @media (hover: none) {
+    .open {
+      display: block;
+      font-weight: var(--font-weight-bold);
+    }
+
+    .picked.reviewed .tip {
+      pointer-events: auto;
+    }
   }
 
   .picked {
