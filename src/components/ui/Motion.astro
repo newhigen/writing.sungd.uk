@@ -4,21 +4,10 @@
     const root = document.documentElement
     const still = window.matchMedia('(prefers-reduced-motion: reduce)')
 
-    // 시작 움직임은 화면마다 처음 열 때와 새로 고칠 때만
-    function intro(reload) {
-      if (still.matches) return
-      let seen = false
-      try {
-        const key = 'seen:' + location.pathname
-        seen = sessionStorage.getItem(key)
-        sessionStorage.setItem(key, '1')
-      } catch {
-        // 저장소가 막혀 있으면 매번 처음으로 본다
-      }
-      if (!seen || reload) root.classList.add('intro')
-    }
+    // 시작 움직임은 화면을 열 때마다. 뒤로나 앞으로 갈 때는 읽던 자리로 돌아가는 것이라 뺀다
+    const intro = (back) => root.classList.toggle('intro', !back && !still.matches)
 
-    intro(performance.getEntriesByType('navigation')[0]?.type === 'reload')
+    intro(performance.getEntriesByType('navigation')[0]?.type === 'back_forward')
 
     // 누른 책의 표지(없으면 제목)가 글 화면의 표지나 제목으로 이어진다
     let nav, to
@@ -48,7 +37,7 @@
       to = target
     })
     document.addEventListener('astro:after-swap', () => {
-      intro(false)
+      intro(nav.navigationType === 'traverse')
       const el = to && document.querySelector(to)
       if (el) link(el)
     })

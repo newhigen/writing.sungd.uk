@@ -1,4 +1,4 @@
-/* 시작 움직임. html.intro 는 Motion.astro 가 화면을 처음 열 때만 붙인다.
+/* 시작 움직임. html.intro 는 Motion.astro 가 화면을 열 때 붙인다(뒤로 갈 때는 빼고).
    끝 모양은 원래 화면이라 from 만 적는다 */
 
 /* 명령이 쳐진다. 글자는 그대로 두고 가렸다 연다. --n 은 글자 수 */
@@ -92,6 +92,17 @@ html.intro .posts .memo.stick {
   }
   60% {
     opacity: 1;
+  }
+}
+
+/* 메뉴에서 지금 화면에 형광펜을 긋는다 */
+html.intro .drawer-links a.on {
+  animation: pen 0.35s cubic-bezier(0.4, 0, 0.2, 1) 80ms backwards;
+}
+
+@keyframes pen {
+  from {
+    background-size: 0 1.4em;
   }
 }
 
