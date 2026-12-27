@@ -46,7 +46,7 @@ interface BookEntry {
 
 // 책등에서 돌아 나오는 순서. 왼쪽 위부터 한 권씩, 첫 화면에 드는 줄만 (PC 7칸, 폰 5칸)
 let rows = { pc: 0, phone: 0 }
-const wait = (i: number, columns: number, above: number) => (i % columns) * 45 + (above + Math.floor(i / columns)) * 70
+const wait = (i: number, columns: number, above: number) => (i % columns) * 25 + (above + Math.floor(i / columns)) * 35
 
 const yearSections = yearGroups.map((group) => {
   const entries: BookEntry[] = group.books.map((book, i) => {
@@ -59,7 +59,8 @@ const yearSections = yearGroups.map((group) => {
     return {
       title: book.title,
       format: book.format,
-      cover: coverMap[book.title] ?? null,
+      // 칸이 작아 500px 대신 200px 그림이면 된다
+      cover: coverMap[book.title]?.replace('/cover500/', '/cover200/') ?? null,
       postUrl,
       style: style.join(';'),
       turn
@@ -118,7 +119,7 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
               )
               return (
                 <li class:list={['book', entry.format, { reviewed: entry.postUrl }]} style={entry.style}>
-                  <div class:list={['volume', { turn: entry.turn }]}>
+                  <div class:list={['volume', { 'turn solid': entry.turn }]}>
                     {entry.postUrl ? (
                       <a href={entry.postUrl} class="cover" aria-label={entry.title}>
                         {face}
@@ -163,6 +164,20 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
   }
 
   document.addEventListener('astro:page-load', () => {
+    // 책등과 책배는 도는 동안만 그린다. 115권을 늘 입체로 두면 무겁다
+    const volumes = document.querySelectorAll<HTMLElement>('.volume')
+    const intro = document.documentElement.classList.contains('intro')
+    volumes.forEach((volume) => {
+      const book = volume.parentElement!
+      const flatten = (e: Event) => {
+        if (e.target === volume && !book.matches(':hover')) volume.classList.remove('solid')
+      }
+      if (!intro) volume.classList.remove('solid')
+      book.addEventListener('pointerenter', () => volume.classList.add('solid'))
+      volume.addEventListener('animationend', flatten)
+      volume.addEventListener('transitionend', flatten)
+    })
+
     const toggle = document.querySelector<HTMLButtonElement>('[data-format-toggle]')
     const head = document.querySelector('.page-head')
     if (!toggle || !head) return
@@ -362,8 +377,6 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
   .cover {
     position: relative;
     display: block;
-    transform: translateZ(calc(var(--t) / 2));
-    backface-visibility: hidden;
     border-radius: 1px 2px 2px 1px;
     overflow: hidden;
     box-shadow:
@@ -485,27 +498,35 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
     fill: var(--text-primary);
   }
 
-  /* 책은 책등과 책배가 있는 상자다. 평소엔 정면이라 안 보이고 돌 때 드러난다 */
+  /* 책은 표지 뒤로 책등과 책배가 있는 상자다. 두께 한가운데를 축으로 돈다 */
   .volume {
-    --back: translateZ(calc(var(--t) / -2));
     position: relative;
     z-index: 1;
-    transform-style: preserve-3d;
-    transform: translateY(0) var(--back) rotateY(0deg);
+    transform-origin: 50% 50% calc(var(--t) / -2);
     transition: transform 0.32s cubic-bezier(0.3, 1.2, 0.5, 1);
+  }
+
+  .volume.solid {
+    transform-style: preserve-3d;
   }
 
   .spine,
   .edge {
+    display: none;
     position: absolute;
     top: 0;
     bottom: 0;
-    left: calc(var(--t) / -2);
     width: var(--t);
     backface-visibility: hidden;
   }
 
+  .solid > :is(.spine, .edge) {
+    display: block;
+  }
+
   .spine {
+    right: 100%;
+    transform-origin: right;
     transform: rotateY(-90deg);
     background:
       linear-gradient(90deg, rgba(0, 0, 0, 0.28), rgba(255, 255, 255, 0.18) 35%, rgba(0, 0, 0, 0.12)), var(--spine);
@@ -514,7 +535,8 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
   .edge {
     top: 1.5px;
     bottom: 1.5px;
-    left: calc(100% - var(--t) / 2);
+    left: 100%;
+    transform-origin: left;
     transform: rotateY(90deg);
     background: repeating-linear-gradient(90deg, #f3ecdc 0 1px, #d9cfb9 1px 2px);
   }
@@ -526,25 +548,27 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
   /* 리뷰 쓴 책은 속지 옆으로 인덱스 탭이 나온다 */
   .tab {
     position: absolute;
+    z-index: -1;
     top: 14%;
     left: calc(100% - 3px);
     width: 9px;
     height: 9px;
     border-radius: 0 2px 2px 0;
     background: #f2c94c;
+    transform: translateZ(calc(var(--t) / -2));
     transition: opacity 0.2s;
   }
 
   .tab + .tab {
     top: 29%;
     background: #7fb3d9;
-    transform: translateZ(-1.5px);
+    transform: translateZ(calc(var(--t) / -2 - 1.5px));
   }
 
   .tab + .tab + .tab {
     top: 52%;
     background: #ec9a9a;
-    transform: translateZ(1.5px);
+    transform: translateZ(calc(var(--t) / -2 + 1.5px));
   }
 
   @media (max-width: 640px) {
@@ -633,11 +657,11 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
     }
 
     .book:hover .volume {
-      transform: translateY(0) var(--back) rotateY(-22deg);
+      transform: rotateY(-22deg);
     }
 
     .book.reviewed:hover .volume {
-      transform: translateY(-6px) var(--back) rotateY(-22deg);
+      transform: translateY(-6px) rotateY(-22deg);
     }
 
     .reviewed .tip {
@@ -646,7 +670,7 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
 
     /* 기기가 된 책은 정면으로 둔다 */
     .page-head.by-format ~ .year-section :is(.ebook, .audio):hover .volume {
-      transform: translateY(0) var(--back) rotateY(0deg);
+      transform: none;
     }
   }
 </style>

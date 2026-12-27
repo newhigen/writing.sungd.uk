@@ -93,7 +93,7 @@ html.intro .memo.stick {
 
 /* 독서 기록의 책이 책등에서 앞표지로 돌아선다. 첫 화면에 드는 줄만 */
 html.intro .volume.turn {
-  animation: turn 0.62s cubic-bezier(0.25, 0.7, 0.25, 1) var(--pc) backwards;
+  animation: turn 0.5s cubic-bezier(0.25, 0.7, 0.25, 1) var(--pc) backwards;
 }
 
 @media (max-width: 640px) {
@@ -104,7 +104,7 @@ html.intro .volume.turn {
 
 @keyframes turn {
   from {
-    transform: translateY(0) var(--back) rotateY(90deg);
+    transform: rotateY(90deg);
   }
 }
 
