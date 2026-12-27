@@ -164,18 +164,51 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
   }
 
   document.addEventListener('astro:page-load', () => {
-    // 책등과 책배는 도는 동안만 그린다. 115권을 늘 입체로 두면 무겁다
-    const volumes = document.querySelectorAll<HTMLElement>('.volume')
+    // 고른 책은 비스듬히 돌며 제목을 띄운다. 마우스는 올리면, 손가락은 누르면
+    // 책등과 책배는 도는 동안(solid)만 그린다. 115권을 늘 입체로 두면 무겁다
+    const books = document.querySelectorAll<HTMLElement>('.book')
     const intro = document.documentElement.classList.contains('intro')
-    volumes.forEach((volume) => {
-      const book = volume.parentElement!
+    let picked: HTMLElement | null = null
+    const pick = (book: HTMLElement | null) => {
+      if (book === picked) return
+      picked?.classList.remove('picked')
+      picked = book
+      book?.querySelector('.volume')!.classList.add('solid')
+      book?.classList.add('picked')
+    }
+
+    books.forEach((book) => {
+      const volume = book.querySelector<HTMLElement>('.volume')!
       const flatten = (e: Event) => {
-        if (e.target === volume && !book.matches(':hover')) volume.classList.remove('solid')
+        if (e.target === volume && book !== picked) volume.classList.remove('solid')
       }
       if (!intro) volume.classList.remove('solid')
-      book.addEventListener('pointerenter', () => volume.classList.add('solid'))
       volume.addEventListener('animationend', flatten)
       volume.addEventListener('transitionend', flatten)
+
+      let mouse = false
+      let press = 0
+      book.addEventListener('pointerenter', (e) => {
+        mouse = e.pointerType === 'mouse'
+        if (mouse) pick(book)
+      })
+      book.addEventListener('pointerleave', () => {
+        if (mouse) pick(null)
+      })
+      // 리뷰 쓴 책은 글로 넘어가니 누르는 순간부터 돈다. 살짝 기다려 화면을 미는 손가락은 거른다
+      book.addEventListener('pointerdown', () => {
+        if (!mouse && book.matches('.reviewed')) press = window.setTimeout(() => pick(book), 60)
+      })
+      book.addEventListener('pointercancel', () => {
+        clearTimeout(press)
+        if (book === picked) pick(null)
+      })
+      book.addEventListener('click', () => {
+        if (!mouse) pick(book === picked && !book.matches('.reviewed') ? null : book)
+      })
+    })
+    document.querySelector('.page-head')?.parentElement?.addEventListener('click', (e) => {
+      if (!(e.target as Element).closest('.book')) pick(null)
     })
 
     const toggle = document.querySelector<HTMLButtonElement>('[data-format-toggle]')
@@ -198,7 +231,7 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
       })
       // 두 모양을 재서 기기 모양 위에서 잇는다. 끌 때는 거꾸로 돌린 뒤 기기 모양을 뗀다
       head.classList.remove('by-format')
-      const books = covers.map(measure)
+      const plain = covers.map(measure)
       head.classList.add('by-format')
       const devices = covers.map(measure)
 
@@ -214,8 +247,8 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
         const late = [{ opacity: 0 }, { opacity: 0, offset: 0.55 }, { opacity: 1 }]
         const player = cover.querySelector('.player')
         return [
-          cover.animate([camel(books[i].frame), camel(devices[i].frame)], timing),
-          cover.querySelector('img, .blank')!.animate([camel(books[i].face), camel(devices[i].face)], timing),
+          cover.animate([camel(plain[i].frame), camel(devices[i].frame)], timing),
+          cover.querySelector('img, .blank')!.animate([camel(plain[i].face), camel(devices[i].face)], timing),
           cover.animate(late, { ...timing, pseudoElement: '::after' }),
           ...(player
             ? [
@@ -372,6 +405,7 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
   .book {
     position: relative;
     perspective: 620px;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .cover {
@@ -588,7 +622,6 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
     --tip-left: 50%;
     --tip-x: -50%;
     --tip-y: 3px;
-    display: none;
     position: absolute;
     left: var(--tip-left);
     right: auto;
@@ -642,35 +675,29 @@ const reviewedTotal = yearSections.reduce((sum, s) => sum + s.reviewed, 0)
     }
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    .tip {
-      display: block;
-    }
+  .reviewed .tip {
+    bottom: calc(100% + 16px);
+  }
 
-    .book:hover .tip {
-      --tip-y: 0;
-      opacity: 1;
-    }
+  .picked {
+    z-index: 1;
+  }
 
-    .book:hover {
-      z-index: 1;
-    }
+  .picked .tip {
+    --tip-y: 0;
+    opacity: 1;
+  }
 
-    .book:hover .volume {
-      transform: rotateY(-22deg);
-    }
+  .picked .volume {
+    transform: rotateY(-22deg);
+  }
 
-    .book.reviewed:hover .volume {
-      transform: translateY(-6px) rotateY(-22deg);
-    }
+  .picked.reviewed .volume {
+    transform: translateY(-6px) rotateY(-22deg);
+  }
 
-    .reviewed .tip {
-      bottom: calc(100% + 16px);
-    }
-
-    /* 기기가 된 책은 정면으로 둔다 */
-    .page-head.by-format ~ .year-section :is(.ebook, .audio):hover .volume {
-      transform: none;
-    }
+  /* 기기가 된 책은 정면으로 둔다 */
+  .page-head.by-format ~ .year-section :is(.ebook, .audio) .volume {
+    transform: none;
   }
 </style>
