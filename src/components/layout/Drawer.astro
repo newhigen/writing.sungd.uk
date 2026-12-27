@@ -10,8 +10,7 @@ const { active = '' } = Astro.props
 
 const items = [
   { label: '글', href: '/' },
-  { label: '독서 기록', href: '/books' },
-  { label: '소개', href: 'https://sungd.uk' }
+  { label: '독서 기록', href: '/books' }
 ]
 ---
 
@@ -65,10 +64,18 @@ const items = [
     color: var(--accent);
   }
 
+  /* 지금 화면은 형광펜. 칠은 글자 잉크에 맞춰 위아래가 같게 */
   .drawer-links a.on {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    --pen: #f7e07f;
+    --lift: 0.5px;
+    margin: 0 -4px;
+    padding: 0 4px;
+    color: var(--text-primary);
+    background: linear-gradient(var(--pen), var(--pen)) 0 calc(50% - var(--lift)) / 100% 1.4em no-repeat;
+  }
+
+  :global(html.dark) .drawer-links a.on {
+    --pen: #6b5a22;
   }
 
   .drawer :global(.theme-toggle) {
@@ -87,6 +94,10 @@ const items = [
 
     .drawer-links {
       gap: 0 0.9rem;
+    }
+
+    .drawer-links a.on {
+      --lift: 1.5px;
     }
   }
 </style>
