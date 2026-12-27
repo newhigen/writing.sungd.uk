@@ -1,0 +1,71 @@
+<!-- 움직임. 모양은 styles/motion.css, 화면 전환 속도는 TransitionWrapper -->
+<script is:inline>
+  ;(function () {
+    const root = document.documentElement
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+    // 시작 움직임은 화면마다 처음 열 때와 새로 고칠 때만
+    function intro(reload) {
+      if (still.matches) return
+      let seen = false
+      try {
+        const key = 'seen:' + location.pathname
+        seen = sessionStorage.getItem(key)
+        sessionStorage.setItem(key, '1')
+      } catch {
+        // 저장소가 막혀 있으면 매번 처음으로 본다
+      }
+      if (!seen || reload) root.classList.add('intro')
+    }
+
+    intro(performance.getEntriesByType('navigation')[0]?.type === 'reload')
+
+    // 누른 책의 표지(없으면 제목)가 글 화면의 표지나 제목으로 이어진다
+    let nav, to
+    const unlink = () =>
+      document.querySelectorAll('[data-linked]').forEach((el) => {
+        el.style.viewTransitionName = ''
+        el.removeAttribute('data-linked')
+      })
+    const link = (el) => {
+      el.style.viewTransitionName = 'linked'
+      el.setAttribute('data-linked', '')
+    }
+
+    document.addEventListener('astro:before-preparation', (e) => {
+      nav = e
+    })
+    document.addEventListener('astro:after-preparation', () => {
+      unlink()
+      to = null
+      const a = nav.sourceElement?.closest?.('a.cover, .posts a, .more-posts a')
+      if (!a) return
+      const img = a.querySelector('img')
+      const target = img ? '.title-cover' : '.title h1'
+      const from = img || a.querySelector('.t')
+      if (!from || !nav.newDocument.querySelector(target)) return
+      link(from)
+      to = target
+    })
+    document.addEventListener('astro:after-swap', () => {
+      intro(false)
+      const el = to && document.querySelector(to)
+      if (el) link(el)
+    })
+
+    // 형광펜은 화면에 들어올 때 긋는다
+    document.addEventListener('astro:page-load', () => {
+      if (!root.classList.contains('intro')) return
+      const seen = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return
+            e.target.classList.add('drawn')
+            seen.unobserve(e.target)
+          }),
+        { rootMargin: '0px 0px -18% 0px' }
+      )
+      document.querySelectorAll('.prose mark, .prose hi').forEach((el) => seen.observe(el))
+    })
+  })()
+</script>

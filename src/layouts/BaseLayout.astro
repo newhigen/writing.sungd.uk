@@ -3,6 +3,7 @@ import { themeConfig } from '@/config'
 import { ClientRouter } from 'astro:transitions'
 import ThemeManager from '@/components/ui/ThemeManager.astro'
 import FaviconThemeSwitcher from '@/components/ui/FaviconThemeSwitcher.astro'
+import Motion from '@/components/ui/Motion.astro'
 import TransitionWrapper from '@/components/layout/TransitionWrapper.astro'
 import type { LayoutProps } from '@/types'
 
@@ -21,6 +22,7 @@ const finalWidth = shouldUseCustomWidth ? `${widthValue}rem` : '25rem'
   <head>
     <meta name="google-site-verification" content="VLi2Q2MCHzrYvm80ry_lSLF1AueEC0iJDzkSxVWIqY8" />
     <ThemeManager />
+    <Motion />
     {fadeAnimation && <ClientRouter />}
     <slot name="head" />
   </head>

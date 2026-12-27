@@ -27,45 +27,15 @@ const { class: className = '' } = Astro.props
   document.addEventListener('touchstart', cleanupHover, { passive: true })
 </script>
 
+<!-- 두 화면을 같은 빠르기로 겹쳐 메뉴와 종이가 깜빡이지 않는다. linked 는 Motion.astro 가 잇는 표지나 제목 -->
 <style is:inline>
-  @supports (view-transition-name: none) {
-    @media not (prefers-reduced-motion: reduce) {
-      ::view-transition-old(root) {
-        animation: fade-out 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-      }
-
-      ::view-transition-new(root) {
-        opacity: 0;
-        animation: fade-in 0.4s ease 0.2s forwards;
-        will-change: filter, opacity, transform;
-      }
-    }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.22s;
   }
 
-  @keyframes fade-out {
-    0% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-    }
-  }
-
-  @keyframes fade-in {
-    0% {
-      opacity: 0;
-      filter: blur(8px);
-      transform: translateZ(0);
-    }
-    30% {
-      opacity: 0.5;
-      filter: blur(4px);
-      transform: translateZ(0);
-    }
-    100% {
-      opacity: 1;
-      filter: blur(0);
-      transform: translateZ(0);
-    }
+  ::view-transition-group(linked) {
+    animation-duration: 0.34s;
+    animation-timing-function: cubic-bezier(0.3, 0.9, 0.3, 1);
   }
 </style>

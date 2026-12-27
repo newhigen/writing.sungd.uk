@@ -10,10 +10,10 @@ const posts = await getSortedFilteredPosts()
 
 <IndexLayout title={themeConfig.site.title} description={themeConfig.site.description}>
   <section class="reading" slot="aside">
-    <h2 class="cmd"><span>$</span> <a href="/books">books --since 2025</a></h2>
+    <h2 class="cmd"><span>$</span> <a class="typed" style="--n:18" href="/books">books --since 2025</a></h2>
     <BookSpines since={2025} />
   </section>
-  <h2 class="cmd"><span>$</span> ls -t posts/</h2>
+  <h2 class="cmd"><span>$</span> <b class="typed next" style="--n:12">ls -t posts/</b></h2>
   <HomeSentences posts={posts} tail={30} />
 </IndexLayout>
 
@@ -30,6 +30,10 @@ const posts = await getSortedFilteredPosts()
     margin-right: 0.2rem;
     font-weight: 400;
     color: var(--text-primary);
+  }
+
+  .cmd b {
+    font-weight: inherit;
   }
 
   .cmd a {
