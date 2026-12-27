@@ -10,10 +10,18 @@ interface Props {
 const { posts, tail } = Astro.props
 
 // 달마다 묶고, 날짜 칸엔 일만 둔다. 서평엔 노란 메모지를 붙인다
+let memos = 0
 const rows = posts.map((post, i) => {
   const iso = isoDate(post.data.pubDate)
   const prev = i > 0 ? isoDate(posts[i - 1].data.pubDate).slice(0, 7) : ''
-  return { post, iso, month: iso.slice(0, 7), monthStart: iso.slice(0, 7) !== prev, day: iso.slice(8) }
+  return {
+    post,
+    iso,
+    month: iso.slice(0, 7),
+    monthStart: iso.slice(0, 7) !== prev,
+    day: iso.slice(8),
+    memo: post.data.category === '책' ? memos++ : -1
+  }
 })
 const rest = rows.length - tail
 ---
@@ -21,7 +29,7 @@ const rest = rows.length - tail
 <section class="posts">
   <ul>
     {
-      rows.map(({ post, iso, month, monthStart, day }, i) => (
+      rows.map(({ post, iso, month, monthStart, day, memo }, i) => (
         <>
           {monthStart && (
             <li class="mh" hidden={i >= tail}>
@@ -32,7 +40,13 @@ const rest = rows.length - tail
             <a href={`/${post.id}/`}>
               <time datetime={iso}>{day}일</time>
               <span class="t">
-                {post.data.category === '책' && <span class="memo" aria-label="서평" />}
+                {memo >= 0 && (
+                  <span
+                    class:list={['memo', { stick: memo < 14 }]}
+                    style={memo < 14 && `--i:${memo}`}
+                    aria-label="서평"
+                  />
+                )}
                 {post.data.title}
               </span>
             </a>

@@ -9,6 +9,8 @@ interface Props {
 
 const { since } = Astro.props
 const books = loadBooks().filter((b) => b.year >= since)
+// 꽂히는 순서: 최근 해부터, 1월에서 12월로
+let placed = 0
 const years = [...new Set(books.map((b) => b.year))].sort((a, b) => b - a)
 const months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 const palette = ['#2f6b66', '#b5573f', '#d4a13f', '#6b82a8', '#8b6f9f', '#7d8f57', '#cf8f8a', '#3e4a5e']
@@ -32,7 +34,11 @@ const heightOf = (pages: number | null) => (9 + (Math.min(pages ?? 250, 520) / 5
                 .map((b) => {
                   const title = b.title || b.englishTitle
                   return (
-                    <i class="b" style={`background:${colorOf(title)};height:${heightOf(b.pages)}px`} data-t={title} />
+                    <i
+                      class="b"
+                      style={`background:${colorOf(title)};height:${heightOf(b.pages)}px;--order:${(placed++ / books.length).toFixed(2)}`}
+                      data-t={title}
+                    />
                   )
                 })}
             </span>
@@ -93,8 +99,24 @@ const heightOf = (pages: number | null) => (9 + (Math.min(pages ?? 250, 520) / 5
     filter: brightness(1.35);
   }
 
-  /* 올리면 제목. 양 끝 달은 말풍선을 안쪽으로 붙여 종이 밖으로 안 나가게 */
+  /* 올리면 책이 뽑히고 제목이 뜬다. 양 끝 달은 말풍선을 안쪽으로 붙여 종이 밖으로 안 나가게 */
   @media (hover: hover) and (pointer: fine) {
+    .b {
+      transition: transform 0.18s ease-out;
+    }
+
+    .b:hover {
+      z-index: 9;
+      transform: translateY(-6px);
+    }
+
+    /* 뽑혀 올라가도 커서가 책에서 벗어나지 않게 아래로 늘린다 */
+    .b:hover::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 -6px;
+    }
+
     .b:hover::after {
       content: attr(data-t);
       position: absolute;
