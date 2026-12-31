@@ -731,6 +731,8 @@ sup.relatable {
   --chip: #e3eafb;
   --chip-text: #1f439f;
   --key: #f7e07f;
+  --row: #f3eddf;
+  --off: #cdc5b3;
   margin: 0;
   padding: 0.35rem 1.6rem;
   background: var(--card);
@@ -743,6 +745,8 @@ html.dark .prose .book-card {
   --chip: #2c3a5e;
   --chip-text: #c3d3ff;
   --key: #6b5a22;
+  --row: #37332c;
+  --off: #5d574b;
 }
 
 .prose .book-card > div {
@@ -809,6 +813,70 @@ html.dark .prose .book-card {
 
 .prose .book-card dd > ul > li::before {
   background-color: var(--accent);
+}
+
+/* 책의 한 문장. 크게 두고 원문은 옅게 */
+.prose .book-card blockquote {
+  margin: 0 0 0.5rem;
+  padding: 0;
+  background: none;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.prose .book-card blockquote span {
+  display: inline-block;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+/* 설정 화면처럼 켜고 끈 줄 */
+.prose .settings {
+  margin-top: 0.8rem;
+  padding: 0.25rem 1rem;
+  border-radius: 10px;
+  background: var(--row);
+}
+
+.prose .settings p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  min-height: 44px;
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.prose .settings i {
+  flex: none;
+  box-sizing: border-box;
+  width: 42px;
+  height: 25px;
+  padding: 3px;
+  border-radius: 13px;
+  background: var(--off);
+}
+
+.prose .settings i::before {
+  content: '';
+  display: block;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.prose .settings i.on {
+  background: var(--accent);
+}
+
+.prose .settings i.on::before {
+  margin-left: auto;
 }
 
 @media (max-width: 430px) {
