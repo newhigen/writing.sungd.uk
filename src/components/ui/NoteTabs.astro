@@ -1,0 +1,18 @@
+---
+// 서평과 책 노트를 형광펜 탭으로 나눈다. 글에 .note-tabs 가 있을 때만 움직인다
+---
+
+<script>
+  function initNoteTabs() {
+    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.note-tabs button'))
+    const article = tabs[0]?.closest<HTMLElement>('.content')
+    if (!article) return
+    tabs.forEach((tab) =>
+      tab.addEventListener('click', () => {
+        article.dataset.note = tab.dataset.note
+        tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)))
+      })
+    )
+  }
+  document.addEventListener('astro:page-load', initNoteTabs)
+</script>

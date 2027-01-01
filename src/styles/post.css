@@ -878,6 +878,76 @@ html.dark .prose .book-figure {
   color: var(--text-secondary);
 }
 
+/* 서평과 책 노트 탭. 위 메뉴와 같은 형광펜 */
+.prose .note-tabs {
+  --pen: #f7e07f;
+  display: none;
+  gap: 0.4rem;
+  margin: 0 0 1.4rem -0.5rem;
+}
+
+html.dark .prose .note-tabs {
+  --pen: #6b5a22;
+}
+
+.prose .note-tabs button {
+  min-height: 44px;
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.prose .note-tabs button[aria-selected='true'] {
+  background: linear-gradient(var(--pen), var(--pen)) center / 100% 1.75em no-repeat;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+@media (scripting: enabled) {
+  .prose .note-tabs {
+    display: flex;
+  }
+
+  .prose .content:has(.note-tabs):not([data-note='book']) :is(.note-panel.book, .footnotes),
+  .prose .content[data-note='book'] .note-panel.review {
+    display: none;
+  }
+}
+
+.prose .note-panel blockquote small,
+.prose .note-panel li small {
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+/* 책 노트: 제목은 작은 파랑, 그 아래 한 줄 답을 크게 */
+.prose .note-panel.book h3 {
+  margin: 2.4rem 0 0;
+  color: var(--accent);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.prose .note-panel.book h3:first-child {
+  margin-top: 0;
+}
+
+.prose .note-panel.book h3 + ul {
+  margin-top: 0.5rem;
+}
+
+.prose .note-panel.book h3 + p {
+  margin: 0.1rem 0 0.7rem;
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
 /* 한쪽이 훨씬 많을 때. 점 하나와 가득한 점 */
 .prose .reasons p {
   display: grid;
