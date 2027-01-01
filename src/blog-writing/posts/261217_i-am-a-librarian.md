@@ -8,7 +8,10 @@ tags:
   - 독서
 description: ''
 category: 책
-byline: 홍은자, 푸른들녘
+book:
+  author: 홍은자
+  publisher: 푸른들녘
+  published: 2021-06-17
 ---
 
 <dl class="book-card">

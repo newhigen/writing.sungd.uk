@@ -18,10 +18,11 @@ import KindTitle from '@/components/ui/KindTitle.astro'
 import { themeConfig } from '@/config'
 import covers from '@/data/book-covers.json'
 
-const { title, pubDate, toc, category, byline, more = [] } = Astro.props as PostLayoutProps
+const { title, pubDate, toc, category, book, more = [] } = Astro.props as PostLayoutProps
 
 const postSlug = Astro.url.pathname.split('/').filter(Boolean).pop() || ''
-const cover = byline ? (covers as Record<string, string>)[title] : undefined
+const cover = book ? (covers as Record<string, string>)[title] : undefined
+const dot = (d: Date) => d.toISOString().slice(0, 10).replaceAll('-', '.')
 const ogImage = `/open-graph/${postSlug}.png`
 ---
 
@@ -39,11 +40,31 @@ const ogImage = `/open-graph/${postSlug}.png`
         <div class:list={['title', { 'with-cover': cover }]}>
           {cover && <img class="title-cover" src={cover} alt="" referrerpolicy="no-referrer" />}
           <div>
-            <h1><KindTitle title={title} review={category === '책'} /></h1>
-            {byline && <div class="byline">{byline}</div>}
-            <div class="date">
-              <time datetime={pubDate.toISOString()}>{pubDate.toISOString().slice(0, 10).replaceAll('-', '.')}</time>
-            </div>
+            <h1><KindTitle title={title} review={category === '책' && !cover} /></h1>
+            {
+              book ? (
+                <dl class="book-info">
+                  <dt>지은이</dt>
+                  <dd>{book.author}</dd>
+                  {book.translator && (
+                    <>
+                      <dt>옮긴이</dt>
+                      <dd>{book.translator}</dd>
+                    </>
+                  )}
+                  <dt>출판사</dt>
+                  <dd>{book.publisher}</dd>
+                  <dt>출판일</dt>
+                  <dd>
+                    <time datetime={book.published.toISOString().slice(0, 10)}>{dot(book.published)}</time>
+                  </dd>
+                </dl>
+              ) : (
+                <div class="date">
+                  <time datetime={pubDate.toISOString()}>{dot(pubDate)}</time>
+                </div>
+              )
+            }
           </div>
         </div>
         {themeConfig.post.toc && <PostToc toc={toc ?? []} placement="inline" />}
@@ -100,7 +121,7 @@ const ogImage = `/open-graph/${postSlug}.png`
   .title-cover {
     display: block;
     flex: none;
-    width: 78px;
+    width: 96px;
     margin: 0;
     border-radius: 0;
     box-shadow: 0 2px 8px rgba(60, 45, 20, 0.3);
@@ -110,11 +131,50 @@ const ogImage = `/open-graph/${postSlug}.png`
     margin: 0;
   }
 
-  .byline {
-    margin: 0.2rem 0;
+  .with-cover > div {
+    min-width: 0;
+  }
+
+  .book-info {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.1rem 0.9rem;
+    align-items: baseline;
+    margin: 0.45rem 0 0;
+  }
+
+  .book-info dt,
+  .book-info dd {
+    margin: 0;
+    padding: 0;
     font-size: 0.9375rem;
-    line-height: 1.5;
-    color: var(--text-secondary);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .book-info dt {
+    font-size: 0.8125rem;
+    color: var(--text-tertiary);
+  }
+
+  .book-info time {
+    font-family: var(--num);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 430px) {
+    .title.with-cover {
+      gap: 1rem;
+    }
+
+    .title-cover {
+      width: 84px;
+    }
+
+    .book-info {
+      column-gap: 0.6rem;
+    }
   }
 
   .title .date {

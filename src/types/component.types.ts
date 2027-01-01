@@ -12,7 +12,7 @@ export interface PostLayoutProps {
   pubDate: Date
   image?: string
   category?: string
-  byline?: string
+  book?: { author: string; translator?: string; publisher: string; published: Date }
   readingTime?: ReadingTime
   toc?: TOCItem[]
 }

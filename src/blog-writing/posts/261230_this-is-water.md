@@ -8,7 +8,11 @@ tags:
   - 독서
 description: ''
 category: 책
-byline: 데이비드 포스터 월리스, 나무생각
+book:
+  author: 데이비드 포스터 월리스
+  translator: 김재희
+  publisher: 나무생각
+  published: 2023-04-05
 ---
 
 <dl class="book-card">
