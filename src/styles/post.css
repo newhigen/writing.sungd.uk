@@ -841,6 +841,41 @@ html.dark .prose .book-card {
   margin-top: 1.8rem;
 }
 
+/* 카드 위 한 줄 결론 */
+.prose .book-line {
+  margin: 0 0 1.3rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* 읽기 전 가정과 읽고 알게 된 것을 나란히 */
+.prose .turned > div {
+  grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1.9fr);
+  column-gap: 1.1rem;
+}
+
+.prose .turned > .head {
+  padding-bottom: 0;
+}
+
+.prose .turned > .head + div {
+  border-top: 0;
+}
+
+.prose .turned .head dd {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.prose .turned .was {
+  color: var(--text-secondary);
+}
+
+.prose .turned small {
+  color: var(--text-primary);
+}
+
 /* 설정 화면처럼 켜고 끈 줄 */
 .prose .settings {
   padding: 0.25rem 1rem;
@@ -888,6 +923,22 @@ html.dark .prose .book-card {
 }
 
 @media (max-width: 430px) {
+  .prose .book-line {
+    font-size: 1.25rem;
+  }
+
+  .prose .book-card.turned > div {
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+  }
+
+  .prose .turned > .head {
+    display: none;
+  }
+
+  .prose .turned > div > dd:last-child {
+    grid-column: 2;
+  }
+
   .prose .book-card {
     padding: 0.2rem 1rem;
   }
