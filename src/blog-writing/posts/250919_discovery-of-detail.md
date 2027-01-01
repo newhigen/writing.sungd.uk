@@ -10,6 +10,43 @@ tags:
   - 서평
 ---
 
+<p class="book-line">작은 디테일이 오래 남는 느낌을 만든다.</p>
+
+<div class="book-figure lasting">
+  <p><b>한 말</b><i></i><span>잊는다</span></p>
+  <p><b>한 행동</b><i></i><span>잊는다</span></p>
+  <p class="on"><b>준 느낌</b><i></i><span>결코 잊지 않는다</span></p>
+  <small>책에 나온 마야 안젤루의 말</small>
+</div>
+
+<dl class="book-card">
+  <div>
+    <dt>나도 좋아했던</dt>
+    <dd>
+      <ul>
+        <li>미분당의 머리끈</li>
+        <li>바나프레소의 오늘의 운세</li>
+        <li>무신사의 비슷한 사이즈 고객</li>
+      </ul>
+    </dd>
+  </div>
+  <div>
+    <dt>새로 안</dt>
+    <dd>
+      <ul>
+        <li>약속의 중간 장소를 찾아 주는 「야 중간에서 만나」</li>
+        <li>네이버의 어린이용 이용약관</li>
+      </ul>
+    </dd>
+  </div>
+  <div>
+    <dt>갸우뚱</dt>
+    <dd>순두부찌개 양념 봉투의 물 붓는 선. 냄비 크기가 다 다르지 않나?</dd>
+  </div>
+</dl>
+
+내가 디테일을 좋아했던 이유가 다시 떠올랐다. **상대를 생각하는 세심함**이 느껴져서였을까.
+
 # 책에 대한 생각
 
 오랜만에 초반을 읽으면서 뒷내용이 궁금해지는 책이었다. (p.38부터)
@@ -181,22 +218,22 @@ tags:
 - 공급자 언어, 사용자 언어
 - 구매 전 고객, 구매 후 고객
 
-[^1]: [[도서] 아주 작은 습관의 힘, 제임스 클리어, 2019](https://product.kyobobook.co.kr/detail/S000001813652)
+[^1]: 『[아주 작은 습관의 힘](https://product.kyobobook.co.kr/detail/S000001813652)』, 제임스 클리어.
 
-[^2]: [[책] 안다는 착각, 2025]({% post_url 2025-08-09-did-i-understand %})
+[^2]: 『[안다는 착각](/250809_did-i-understand/)』
 
-[^3]: [[책] INFJ 의사의 병원 일기, 2025]({% post_url 2025-08-10-infj-doctor %})
+[^3]: 『[INFJ 의사의 병원 일기](/250810_infj-doctor/)』
 
-[^4]: [[도서] 실용주의 사고와 학습, 앤디 헌트, 1999](https://product.kyobobook.co.kr/detail/S000001766246)
+[^4]: 『[실용주의 사고와 학습](/251115_pragmatic-thinking/)』, 앤디 헌트.
 
-[^5]: [[도서] 제텔카스텐, 숀케 아렌스, 2023](https://product.kyobobook.co.kr/detail/S000208468354)
+[^5]: 『[제텔카스텐](https://product.kyobobook.co.kr/detail/S000208468354)』, 숀케 아렌스.
 
-[^6]: [[도서] 린 소프트웨어 개발, 메리 포펜딕, 2007](https://product.kyobobook.co.kr/detail/S000001469789)
+[^6]: 『[린 소프트웨어 개발](/251115_lean-sw-dev/)』, 메리 포펜딕.
 
-[^7]: [[블로그] 일론 머스크의 생각법, 1원칙 사고](https://www.learningman.co/firstprinciple/)
+[^7]: 「[일론 머스크의 생각법, 1원칙 사고](https://www.learningman.co/firstprinciple/)」, 블로그.
 
-[^8]: [[위키피디아] Form follows function](https://en.wikipedia.org/wiki/Form_follows_function)
+[^8]: 「[Form follows function](https://en.wikipedia.org/wiki/Form_follows_function)」, 위키피디아.
 
-[^9]: [[위키피디아] There are unknown unknowns](https://en.wikipedia.org/wiki/There_are_unknown_unknowns)
+[^9]: 「[There are unknown unknowns](https://en.wikipedia.org/wiki/There_are_unknown_unknowns)」, 위키피디아.
 
 [^10]: Win-win

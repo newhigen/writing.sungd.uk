@@ -350,7 +350,7 @@
   margin-bottom: 0.2em;
 }
 
-.prose ul li::before {
+.prose ul > li::before {
   --size: 0.3125rem;
   content: '';
   position: absolute;
@@ -382,7 +382,7 @@
   margin-bottom: 0;
 }
 
-.prose ol li::before {
+.prose ol > li::before {
   content: counter(item) '.';
   counter-increment: item;
   position: absolute;
@@ -841,6 +841,139 @@ html.dark .prose .book-card {
   margin-top: 1.8rem;
 }
 
+/* 제목부터는 원래 글이라 들이지 않는다 */
+.prose .book-card ~ :is(h1, h2) ~ p {
+  padding: 0;
+}
+
+/* 결론 아래 그림 하나. 카드와 같은 종이 위에 둔다 */
+.prose .book-figure {
+  --card: #fffdf6;
+  --off: #cdc5b3;
+  --nest: #dfe7fb;
+  --nest-in: #eef2fd;
+  margin: 0 0 1.2rem;
+  padding: 1.25rem 1.6rem;
+  background: var(--card);
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(60, 45, 20, 0.18);
+}
+
+html.dark .prose .book-figure {
+  --card: #2b2823;
+  --off: #5d574b;
+  --nest: #2c3a5e;
+  --nest-in: #35456f;
+}
+
+.prose .book-figure p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.prose .book-figure small {
+  display: block;
+  margin-top: 0.9rem;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+/* 한쪽이 훨씬 많을 때. 점 하나와 가득한 점 */
+.prose .reasons p {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+}
+
+.prose .reasons p + p {
+  margin-top: 0.9rem;
+}
+
+.prose .reasons b {
+  font-size: 0.9375rem;
+}
+
+.prose .reasons i {
+  background: radial-gradient(circle, var(--off) 4.5px, transparent 5px) 0 0 / 14px 14px round;
+}
+
+.prose .reasons .many {
+  height: 70px;
+  margin-top: 3px;
+}
+
+.prose .reasons .few {
+  align-self: center;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* 하나가 다른 하나를 감쌀 때 */
+.prose .nest,
+.prose .nest div {
+  padding: 0.7rem 0.9rem 0.9rem;
+  border-radius: 9px;
+  background: var(--nest);
+}
+
+.prose .nest div {
+  margin-top: 0.55rem;
+  background: var(--nest-in);
+}
+
+.prose .nest div div {
+  padding-bottom: 0.7rem;
+  background: var(--card);
+}
+
+.prose .nest b {
+  margin-right: 0.3em;
+  color: var(--accent);
+}
+
+/* 시간이 지나도 남는 것 */
+.prose .lasting p {
+  display: grid;
+  grid-template-columns: 4.4rem minmax(0, 1fr) 8rem;
+  align-items: center;
+  color: var(--text-secondary);
+}
+
+.prose .lasting p + p {
+  margin-top: 0.7rem;
+}
+
+.prose .lasting b,
+.prose .lasting span {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.prose .lasting span {
+  padding-left: 1rem;
+}
+
+.prose .lasting i {
+  width: 10%;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--off);
+}
+
+.prose .lasting .on {
+  color: var(--text-primary);
+}
+
+.prose .lasting .on :is(b, span) {
+  font-weight: 700;
+}
+
+.prose .lasting .on i {
+  width: 100%;
+  background: var(--accent);
+}
+
 /* 카드 위 한 줄 결론 */
 .prose .book-line {
   margin: 0 0 1.3rem;
@@ -969,6 +1102,10 @@ html.dark .prose .book-card {
 
   .prose .book-card {
     padding: 0.2rem 1rem;
+  }
+
+  .prose .book-figure {
+    padding: 1rem;
   }
 
   .prose .book-card ~ p {
