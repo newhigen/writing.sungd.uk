@@ -9,6 +9,10 @@ tags:
   - 서평
 description: ''
 category: 책
+book:
+  author: 채사장
+  publisher: 웨일북
+  published: 2020-02-01
 ---
 
 # 서평

@@ -2,6 +2,11 @@
 title: 달리기를 말할 때 내가 하고 싶은 이야기
 pubDate: 2025-08-12
 category: 책
+book:
+  author: 무라카미 하루키
+  translator: 임홍빈
+  publisher: 문학사상
+  published: 2009-01-05
 tags:
   - 서평
 ---

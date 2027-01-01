@@ -8,6 +8,11 @@ tags:
   - 100일글쓰기챌린지
 description: ''
 category: 책
+book:
+  author: 제럴드 M. 와인버그
+  translator: 송재하, 정희종
+  publisher: 인사이트
+  published: 2025-01-17
 ---
 
 # 서평

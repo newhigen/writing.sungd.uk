@@ -8,6 +8,10 @@ tags:
   - 100일글쓰기챌린지
 description: ''
 category: 책
+book:
+  author: 나태주
+  publisher: 서울문화사
+  published: 2019-01-30
 ---
 
 ## 서평

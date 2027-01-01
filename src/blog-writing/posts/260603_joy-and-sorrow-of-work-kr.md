@@ -8,6 +8,10 @@ tags:
   - 100일글쓰기챌린지
 description: ''
 category: 책
+book:
+  author: 장류진
+  publisher: 창비
+  published: 2019-10-25
 ---
 
 스토리가 재미있다. 읽은지 몇주 지났지만 목차만 읽어도 어떤 이야기들이었는지 기억이 난다. 현실적인 설정들을 가져와서 더 몰입감이 있었다.

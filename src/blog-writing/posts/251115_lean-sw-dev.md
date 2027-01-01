@@ -2,6 +2,11 @@
 title: 린 소프트웨어 개발
 pubDate: 2025-11-15
 category: 책
+book:
+  author: 메리 포펜딕, 톰 포펜딕
+  translator: 김정민, 김창준
+  publisher: 인사이트
+  published: 2007-09-07
 tags:
   - 서평
 ---

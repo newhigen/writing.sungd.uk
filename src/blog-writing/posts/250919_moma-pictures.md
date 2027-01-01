@@ -2,6 +2,10 @@
 title: 그림들
 pubDate: 2025-09-19
 category: 책
+book:
+  author: SUN 도슨트
+  publisher: 나무의마음
+  published: 2022-03-25
 tags:
   - 서평
 ---

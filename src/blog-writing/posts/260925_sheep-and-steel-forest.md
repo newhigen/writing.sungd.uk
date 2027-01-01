@@ -8,6 +8,11 @@ tags:
   - 독서
 description: ''
 category: 책
+book:
+  author: 미야시타 나츠
+  translator: 이소담
+  publisher: 위즈덤하우스
+  published: 2016-12-10
 ---
 
 은하수에 다리를 만든 까치들과 같다.

@@ -6,6 +6,10 @@ featured: false
 draft: false
 description: ''
 category: 책
+book:
+  author: 숭례문학당 엮음
+  publisher: 북바이북
+  published: 2017-09-20
 tags:
   - 100일글쓰기챌린지
 ---

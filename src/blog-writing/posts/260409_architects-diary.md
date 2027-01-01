@@ -8,6 +8,10 @@ tags:
   - 100일글쓰기챌린지
 description: ''
 category: 책
+book:
+  author: 조성익
+  publisher: 북스톤
+  published: 2024-05-27
 ---
 
 # 서평

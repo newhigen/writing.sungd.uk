@@ -2,6 +2,10 @@
 title: 리크루터의 채용 실무 가이드
 pubDate: 2025-12-10
 category: 책
+book:
+  author: 박하늘, 전민아
+  publisher: 루비페이퍼
+  published: 2023-05-23
 tags:
   - 서평
 ---

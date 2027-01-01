@@ -2,6 +2,11 @@
 title: 실용주의 사고와 학습
 pubDate: 2025-11-15
 category: 책
+book:
+  author: 앤디 헌트
+  translator: 박영록
+  publisher: 위키북스
+  published: 2015-10-29
 tags:
   - 서평
 ---

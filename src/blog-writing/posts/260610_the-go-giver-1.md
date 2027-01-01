@@ -8,6 +8,11 @@ tags:
   - 100일글쓰기챌린지
 description: ''
 category: 책
+book:
+  author: 밥 버그, 존 데이비드 만
+  translator: 이현
+  publisher: 오팬하우스
+  published: 2026-03-31
 ---
 
 ## 서평

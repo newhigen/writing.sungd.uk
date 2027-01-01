@@ -10,6 +10,10 @@ tags:
   - 글쓰기
 description: ''
 category: 책
+book:
+  author: 최진우
+  publisher: 북바이북
+  published: 2017-06-26
 ---
 
 ## 책에 대하여

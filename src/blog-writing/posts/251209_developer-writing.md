@@ -2,6 +2,10 @@
 title: 개발자의 글쓰기
 pubDate: 2025-12-09
 category: 책
+book:
+  author: 김철수
+  publisher: 위키북스
+  published: 2019-10-04
 tags:
   - 서평
 ---

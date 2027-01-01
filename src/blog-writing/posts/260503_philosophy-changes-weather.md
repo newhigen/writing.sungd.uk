@@ -8,6 +8,10 @@ tags:
   - 100일글쓰기챌린지
 description: ''
 category: 책
+book:
+  author: 서동욱
+  publisher: 김영사
+  published: 2024-01-12
 ---
 
 # 서평

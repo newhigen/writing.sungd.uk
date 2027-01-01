@@ -9,6 +9,10 @@ tags:
   - 서평
 description: ''
 category: 책
+book:
+  author: 대한민국
+  publisher: 더휴먼
+  published: 2025-02-01
 ---
 
 ## 서평

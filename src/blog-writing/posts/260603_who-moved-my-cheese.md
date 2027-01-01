@@ -1,6 +1,6 @@
 ---
 pubDate: 2026-06-03
-title: 누가 내 치즈를 옮겼을까
+title: 누가 내 치즈를 옮겼을까?
 slug: who-moved-my-cheese
 featured: false
 draft: false
@@ -8,6 +8,11 @@ tags:
   - 100일글쓰기챌린지
 description: ''
 category: 책
+book:
+  author: 스펜서 존슨
+  translator: 이영진
+  publisher: 진명출판사
+  published: 2015-05-08
 ---
 
 ## 서평

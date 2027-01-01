@@ -9,6 +9,11 @@ tags:
   - 서평
 description: ''
 category: 책
+book:
+  author: 레프 톨스토이
+  translator: 연진희
+  publisher: 민음사
+  published: 2025-10-28
 ---
 
 ## 서평

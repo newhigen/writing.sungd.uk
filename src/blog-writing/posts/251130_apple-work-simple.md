@@ -2,6 +2,10 @@
 title: 애플에서는 단순하게 일합니다
 pubDate: 2025-11-30
 category: 책
+book:
+  author: 박지수
+  publisher: 알에이치코리아
+  published: 2024-05-31
 tags:
   - 서평
 ---

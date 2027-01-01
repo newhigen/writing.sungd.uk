@@ -2,6 +2,11 @@
 title: 일을 잘한다는 것
 pubDate: 2025-11-24
 category: 책
+book:
+  author: 야마구치 슈, 구스노키 켄
+  translator: 김윤경
+  publisher: 리더스북
+  published: 2021-01-18
 tags:
   - 서평
 ---

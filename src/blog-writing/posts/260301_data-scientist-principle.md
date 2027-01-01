@@ -9,6 +9,10 @@ tags:
   - 서평
 description: ''
 category: 책
+book:
+  author: 이정원 외 8명
+  publisher: 골든래빗
+  published: 2023-06-01
 ---
 
 ## 책에 대하여

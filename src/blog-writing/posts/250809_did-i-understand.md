@@ -2,6 +2,11 @@
 title: 안다는 착각
 pubDate: 2025-08-09
 category: 책
+book:
+  author: 니시바야시 가츠히코
+  translator: 박귀영
+  publisher: '21세기북스'
+  published: 2025-05-08
 tags:
   - 서평
 ---
