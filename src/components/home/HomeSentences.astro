@@ -9,53 +9,59 @@ interface Props {
 
 const { posts, tail } = Astro.props
 
-// 달마다 묶고, 날짜 칸엔 일만 둔다. 서평엔 노란 메모지를 붙인다
+// 달마다 카드 한 장에 묶고, 날짜 칸엔 일만 둔다. 서평엔 노란 메모지를 붙인다
 let memos = 0
-const rows = posts.map((post, i) => {
+const months: {
+  label: string
+  month: number
+  hidden: boolean
+  rows: { post: CollectionEntry<'posts'>; iso: string; day: string; memo: number }[]
+}[] = []
+posts.forEach((post, i) => {
   const iso = isoDate(post.data.pubDate)
-  const prev = i > 0 ? isoDate(posts[i - 1].data.pubDate).slice(0, 7) : ''
-  return {
+  const label = dotMonth(post.data.pubDate)
+  if (months.at(-1)?.label !== label) {
+    // 달 중간에서 끊지 않는다. tail 편을 채운 달까지 보인다
+    months.push({ label, month: Number(iso.slice(5, 7)), hidden: i >= tail, rows: [] })
+  }
+  months.at(-1)!.rows.push({
     post,
     iso,
-    month: dotMonth(post.data.pubDate),
-    monthStart: iso.slice(0, 7) !== prev,
     // 한 자리 날은 0 대신 빈칸으로 채워 「일」 자리를 맞춘다
     day: iso.slice(8).replace(/^0/, '\u00a0'),
     memo: post.data.category === '책' ? memos++ : -1
-  }
+  })
 })
-const rest = rows.length - tail
+const rest = months.filter((m) => m.hidden).reduce((n, m) => n + m.rows.length, 0)
 ---
 
 <section class="posts">
-  <ul>
-    {
-      rows.map(({ post, iso, month, monthStart, day, memo }, i) => (
-        <>
-          {monthStart && (
-            <li class="mh" hidden={i >= tail}>
-              # {month}
+  {
+    months.map(({ label, month, hidden, rows }) => (
+      <section class="month" data-month={month} style={`--m:${month}`} hidden={hidden}>
+        <h3>{label}</h3>
+        <ul>
+          {rows.map(({ post, iso, day, memo }) => (
+            <li>
+              <a href={`/${post.id}/`}>
+                <time datetime={iso}>{day}일</time>
+                <span class="t">
+                  {memo >= 0 && (
+                    <span
+                      class:list={['memo', { stick: memo < 14 }]}
+                      style={memo < 14 && `--i:${memo}`}
+                      aria-label="서평"
+                    />
+                  )}
+                  {post.data.title}
+                </span>
+              </a>
             </li>
-          )}
-          <li hidden={i >= tail}>
-            <a href={`/${post.id}/`}>
-              <time datetime={iso}>{day}일</time>
-              <span class="t">
-                {memo >= 0 && (
-                  <span
-                    class:list={['memo', { stick: memo < 14 }]}
-                    style={memo < 14 && `--i:${memo}`}
-                    aria-label="서평"
-                  />
-                )}
-                {post.data.title}
-              </span>
-            </a>
-          </li>
-        </>
-      ))
-    }
-  </ul>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
   {
     rest > 0 && (
       <button class="more" type="button" data-more>
@@ -69,7 +75,7 @@ const rest = rows.length - tail
   document.addEventListener('astro:page-load', () => {
     document.querySelectorAll('[data-more]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        btn.parentElement?.querySelectorAll('li[hidden]').forEach((li) => li.removeAttribute('hidden'))
+        btn.parentElement?.querySelectorAll('.month[hidden]').forEach((m) => m.removeAttribute('hidden'))
         btn.remove()
       })
     })
@@ -87,19 +93,52 @@ const rest = rows.length - tail
     padding: 0;
   }
 
-  li[hidden] {
+  .month {
+    --card: #fffefa;
+    --tab: 5rem;
+    position: relative;
+    margin: 2.7rem 0 0;
+    padding: 0.85rem 1.35rem 0.8rem;
+    border-radius: 8px;
+    background: var(--card);
+    box-shadow: 0 1px 5px rgba(80, 65, 35, 0.13);
+  }
+
+  :global(html.dark) .month {
+    --card: #2d2a25;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
+  }
+
+  .month[hidden] {
     display: none;
   }
 
-  .mh {
-    margin: 1.4rem 0 0.35rem;
+  /* 탭 자리가 곧 달이다. 1월은 왼쪽 끝, 12월은 오른쪽 끝 */
+  h3 {
+    position: absolute;
+    bottom: calc(100% - 1px);
+    left: calc((100% - var(--tab)) * (var(--m) - 1) / 11);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--tab);
+    height: 1.8rem;
+    margin: 0;
+    border-radius: 8px 8px 0 0;
+    background: var(--card);
     font-family: var(--num);
-    font-size: 0.75rem;
-    color: var(--text-tertiary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--accent);
   }
 
-  .mh:first-child {
-    margin-top: 0;
+  .month[data-month='1'] {
+    border-top-left-radius: 0;
+  }
+
+  .month[data-month='12'] {
+    border-top-right-radius: 0;
   }
 
   a {
@@ -139,7 +178,7 @@ const rest = rows.length - tail
   }
 
   .more {
-    margin: 1.4rem 0 0;
+    margin: 1.6rem 0 0;
     padding: 0;
     border: none;
     background: none;
@@ -151,5 +190,15 @@ const rest = rows.length - tail
 
   .more:hover {
     text-decoration: underline;
+  }
+
+  @media (max-width: 430px) {
+    .month {
+      padding: 0.7rem 0.9rem 0.65rem;
+    }
+
+    a {
+      grid-template-columns: 4.2rem minmax(0, 1fr);
+    }
   }
 </style>
