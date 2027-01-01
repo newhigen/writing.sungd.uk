@@ -938,6 +938,7 @@ html.dark .prose .book-card {
   --off: #cdc5b3;
   --nest: #dfe7fb;
   --nest-in: #eef2fd;
+  --row: #f3eddf;
   margin: 0 0 1.2rem;
   padding: 1.25rem 1.6rem;
   background: var(--card);
@@ -950,6 +951,7 @@ html.dark .prose .book-figure {
   --off: #5d574b;
   --nest: #2c3a5e;
   --nest-in: #35456f;
+  --row: #37332c;
 }
 
 .prose .book-figure p {
@@ -999,39 +1001,24 @@ html.dark .prose .note-tabs {
     display: flex;
   }
 
-  .prose .content:has(.note-tabs):not([data-note='book']) :is(.note-panel.book, .footnotes),
+  .prose .content:has(.note-tabs):not([data-note='book']) .note-panel.book,
+  /* 서평에 각주가 하나도 없으면 참조는 책 노트에서만 */
+  .prose
+    .content:has(.note-tabs):not([data-note='book'], :has(.note-panel.review [data-footnote-ref]))
+    .footnotes,
   .prose .content[data-note='book'] .note-panel.review {
     display: none;
   }
 }
 
-.prose .note-panel blockquote small,
-.prose .note-panel li small {
+/* 본문 글꼴 설정(ss03)이 윈도우에서 ☑ 를 스피커 그림으로 바꾼다 */
+.prose .tick {
+  font-feature-settings: normal;
+}
+
+.prose .note-panel :is(p, blockquote, li) small {
   color: var(--text-secondary);
   font-size: 0.8125rem;
-  white-space: nowrap;
-}
-
-/* 책 노트: 제목은 작은 파랑, 그 아래 한 줄 답을 크게 */
-.prose .note-panel.book h3 {
-  margin: 2.4rem 0 0;
-  color: var(--accent);
-  font-size: 0.9375rem;
-  font-weight: 500;
-}
-
-.prose .note-panel.book h3:first-child {
-  margin-top: 0;
-}
-
-.prose .note-panel.book h3 + ul {
-  margin-top: 0.5rem;
-}
-
-.prose .note-panel.book h3 + p {
-  margin: 0.1rem 0 0.7rem;
-  font-size: 1.1875rem;
-  font-weight: 700;
 }
 
 /* 한쪽이 훨씬 많을 때. 점 하나와 가득한 점 */
@@ -1128,6 +1115,152 @@ html.dark .prose .note-tabs {
 .prose .lasting .on i {
   width: 100%;
   background: var(--accent);
+}
+
+/* 그림: 선과 도형 */
+.prose .book-figure svg {
+  display: block;
+  width: 100%;
+  max-width: 27rem;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.prose .book-figure text {
+  fill: var(--text-primary);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.prose .book-figure text.b {
+  font-weight: 700;
+}
+
+.prose .book-figure text.m {
+  fill: var(--text-secondary);
+}
+
+.prose .book-figure text.s {
+  font-size: 11.5px;
+}
+
+.prose .book-figure text.xs {
+  font-size: 11px;
+}
+
+.prose .book-figure svg .on {
+  fill: var(--accent);
+}
+
+.prose .book-figure svg .off {
+  fill: var(--off);
+}
+
+.prose .book-figure svg .offfill {
+  fill: var(--row);
+}
+
+.prose .book-figure svg .tint {
+  fill: var(--nest);
+}
+
+.prose .book-figure svg .lens {
+  fill: var(--card);
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.prose .book-figure svg .line {
+  fill: none;
+  stroke: var(--off);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.prose .book-figure svg .line.on {
+  stroke: var(--accent);
+}
+
+.prose .book-figure svg .thick {
+  stroke-width: 5;
+}
+
+.prose .book-figure svg .dash {
+  stroke-dasharray: 2 7;
+}
+
+/* 그림: 하지 않는 것과 하는 것 */
+.prose .swap p {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  column-gap: 1.2rem;
+  align-items: baseline;
+}
+
+.prose .swap p + p {
+  margin-top: 0.85rem;
+}
+
+.prose .swap span {
+  color: var(--text-secondary);
+}
+
+.prose .swap p:not(.head) span {
+  text-decoration: line-through;
+  text-decoration-color: var(--off);
+}
+
+.prose .swap .head span {
+  font-size: 0.8125rem;
+}
+
+/* 그림: 해 볼 것 */
+.prose .todo p {
+  display: grid;
+  grid-template-columns: 1.1rem 3.2rem minmax(0, 1fr);
+  column-gap: 0.7rem;
+  align-items: baseline;
+}
+
+.prose .todo p + p {
+  margin-top: 0.85rem;
+}
+
+.prose .todo p::before {
+  content: '';
+  align-self: center;
+  box-sizing: border-box;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+.prose .todo b {
+  color: var(--accent);
+  font-size: 0.9375rem;
+}
+
+/* 그림: 색면 */
+.prose .field {
+  padding: 1.9rem 1.6rem 1.2rem;
+  background: linear-gradient(#e9b44c 0 64%, #c9542f 70% 100%);
+  text-align: center;
+}
+
+.prose .field p {
+  color: #2a1710;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.prose .field small {
+  margin-top: 2.4rem;
+  color: #fff;
+  font-weight: 500;
 }
 
 /* 카드 위 한 줄 결론 */

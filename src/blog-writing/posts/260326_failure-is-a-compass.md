@@ -15,27 +15,68 @@ book:
   published: 2024-02-28
 ---
 
-# 서평
+<div class="note-tabs" role="tablist">
+  <button type="button" role="tab" aria-selected="true" data-note="review">서평</button>
+  <button type="button" role="tab" aria-selected="false" data-note="book">책 노트</button>
+</div>
 
-## 책에 대하여
+<div class="note-panel review">
 
-커리어, 성장, 영향력에 대한 시니어의 조언을 들을 수 있어서 좋았다.
+<p class="book-line">모자란 만큼이 아니라, 나아진 만큼을 본다.</p>
 
-## 인상적이었던 내용
+<div class="book-figure">
+  <svg viewBox="0 0 340 80" role="img" aria-label="출발점에서 지금까지가 나아진 만큼, 지금부터 이상까지가 모자란 만큼">
+    <text x="100" y="14" class="b" text-anchor="middle">Gain 나아진 만큼</text>
+    <text x="270" y="14" class="m" text-anchor="middle">Gap 모자란 만큼</text>
+    <path d="M6 42 H200" class="line on thick" />
+    <path d="M200 42 H334" class="line off dash" />
+    <circle cx="6" cy="42" r="6" class="on" />
+    <circle cx="200" cy="42" r="8" class="on" />
+    <circle cx="334" cy="42" r="6" class="off" />
+    <text x="0" y="74" class="m s" text-anchor="start">처음</text>
+    <text x="200" y="74" class="b s" text-anchor="middle">지금</text>
+    <text x="340" y="74" class="m s" text-anchor="end">바라는 나</text>
+  </svg>
+</div>
 
-커리어 기복은 당연하다. **낙관적인 자세와 회고하는 습관**을 가진다.<sup>실패는 나침반이다.</sup>
+<dl class="book-card">
+  <div>
+    <dt>커리어</dt>
+    <dd>손익을 재기보다 <strong>버킷리스트</strong>처럼 생각한다.</dd>
+  </div>
+  <div>
+    <dt>기복</dt>
+    <dd>당연하다. <strong>낙관적인 자세와 회고하는 습관</strong>을 가진다.</dd>
+  </div>
+  <div>
+    <dt>행동</dt>
+    <dd>과제에서 습관으로, 습관에서 <strong>사람</strong>으로. 목표는 사람이다.</dd>
+  </div>
+  <div>
+    <dt>마음</dt>
+    <dd>멋지게가 아니라 <strong>잘하기</strong> 위한 간절함으로.</dd>
+  </div>
+</dl>
 
-- 커리어를 **버킷리스트**처럼 생각한다.
-- **'나라는 사람은 부족하다'** 라는 인식이 회고의 핵심이다.
-- **멋지게가 아닌 '잘하기'** 위한 간절함으로.
+## 내 생각
 
-'성장 마인드셋'은 **Gap이 아니라 Gain**을 인식한다.
+커리어, 성장, 영향력에 대한 **시니어의 조언**을 들을 수 있어서 좋았다.
 
-**과제 → 습관 → 사람** 순으로 행동하고 목표는 사람이다.
+## 기억에 남은 말
 
-- 현실적인 목표와 작고 빠른 실행을 한다.
+- 회고의 핵심은 ‘나라는 사람은 부족하다’라는 인식이다.
+- 물경력이 아니라 **땀경력**이다.
+- 대부분은 되돌릴 수 있는 문(Two-way door)이다. 자신 있게 시도한다.
 
-# 내용
+## 해 볼 것
+
+- 현실적인 목표를 세우고 작고 빠르게 실행하기
+- 내가 이해한 대로 다시 질문하기
+- 무엇을 **안** 할지도 정하기
+
+</div>
+
+<div class="note-panel book">
 
 ## 커리어
 
@@ -192,18 +233,20 @@ book:
 
 어려운 대화를 잘할 수록 유리하다.[^7][^8]
 
-[^1]: 『실용주의 사고와 학습』
+</div>
 
-[^2]: 비즈니스 동기 『일 잘하는 엔지니어의 생각 기법』
+[^1]: 『[실용주의 사고와 학습](/251115_pragmatic-thinking/)』, 앤디 헌트.
+
+[^2]: 『일 잘하는 엔지니어의 생각 기법』 비즈니스 동기.
 
 [^3]: ELI5
 
-[^4]: 자기화 『거인의 노트』
+[^4]: 『거인의 노트』, 김익한. 자기화.
 
-[^5]: 『The Gap and The Gain』
+[^5]: 『The Gap and The Gain』, 댄 설리번, 벤저민 하디.
 
-[^6]: 습관 쌓기 『Atomic Habits』
+[^6]: 『[Atomic Habits](https://product.kyobobook.co.kr/detail/S000001813652)』, 제임스 클리어. 습관 쌓기.
 
 [^7]: 『Crucial Conversation』
 
-[^8]: 『Difficult Conversations』
+[^8]: 『Difficult Conversations』, 더글러스 스톤 외.

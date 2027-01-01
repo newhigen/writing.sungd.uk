@@ -11,19 +11,64 @@ tags:
   - 서평
 ---
 
-# 소개
+<div class="note-tabs" role="tablist">
+  <button type="button" role="tab" aria-selected="true" data-note="review">서평</button>
+  <button type="button" role="tab" aria-selected="false" data-note="book">책 노트</button>
+</div>
 
-## 책에 대하여
+<div class="note-panel review">
 
-‘안다는 착각’이 왜 더 나은 읽기의 장애물이 되는 이해를 돕고 벗어날 수 있는 방향도 제시한다. 적절한 예문들을 넣어 실제로 어떻게 작동하는지도 느낄 수 있어 좋았다. (초등학교 교과서 지문부터 인지심리학 논문 예시들까지)
+<p class="book-line">안다고 느끼면, 더 알려고 하지 않는다.</p>
 
-## 이해의 흐름
+<div class="book-figure">
+  <svg viewBox="0 0 340 150" role="img" aria-label="안다고 느끼면 멈추고, 모순을 발견하면 더 잘 알게 된다">
+    <path d="M4 128 H70 V84 H214" class="line on" />
+    <path d="M214 84 V34 H336" class="line off dash" />
+    <circle cx="214" cy="84" r="5" class="on" />
+    <text x="4" y="146" class="m" text-anchor="start">모른다</text>
+    <text x="76" y="74" class="b" text-anchor="start">안다</text>
+    <text x="76" y="106" class="m s" text-anchor="start">모르는 게 없어서 멈춘다</text>
+    <text x="222" y="24" class="m" text-anchor="start">더 잘 안다</text>
+    <text x="224" y="66" class="m s" text-anchor="start">모순을 발견하면</text>
+  </svg>
+</div>
 
-1. 앎의 상태 단계들을 이해한다. (틀리게 아는 = 모르는 → 아는 → 더 잘 아는)
-2. 문맥과 스키마를 이해하고 상태들에 대해서 어떻게 작동하는지 이해한다.
-3. 오독하게되는 안티패턴들과 안다는 착각 상태의 특징들을 이해한다.
-4. 위 이해들을 토대로 탈출하는 방법을 이해한다.
-5. 해석이 가능한 범위를 정합성과 연관지어 이해한다.
+<dl class="book-card">
+  <div>
+    <dt>왜 멈출까</dt>
+    <dd>모르는 것이 없다고 느끼는 <strong>안정된 상태</strong>라서.</dd>
+  </div>
+  <div>
+    <dt>무엇이 깨울까</dt>
+    <dd><strong>모순과 의문</strong>이 더 잘 알게 되는 실마리다.</dd>
+  </div>
+  <div>
+    <dt>오독</dt>
+    <dd>분위기에 맞춰 의미를 <strong>끼워 맞춘다</strong>.</dd>
+  </div>
+  <div>
+    <dt>해석</dt>
+    <dd>정답 하나가 아니라 <strong>모순 없는 여러 해석</strong>이 가능하다.</dd>
+  </div>
+</dl>
+
+## 내 생각
+
+안다는 착각이 왜 더 나은 읽기를 막는지 알려 주고, 벗어나는 방향까지 보여 준다. 초등학교 교과서 지문부터 인지심리학 논문까지 **예문으로 직접 느껴 볼 수 있어서** 좋았다.
+
+문맥에 따라 끌어내는 의미가 달라진다. 그래서 내가 세상을 바라보는 관점, **세계관**이 중요하다고 하는구나.
+
+똑같은 것을 다른 쪽에서 보는 사람이 있으면 더 깊이 읽을 수 있다. 장기하의 「밤양갱」에 숨은 디테일을 이적이 발견한 것처럼.[^r1] 팀이 모여 이야기하는 장점도 여기에 있다.
+
+## 해 볼 것
+
+- 지금 보이지 않는 내막이 있을 거라고 생각하기
+- 읽은 글을 내 나름대로 정리하기. 너무 간단하면 잘못 읽었을 수 있다.
+- 내 예상과 어긋나는 부분을 찾으며 읽기
+
+</div>
+
+<div class="note-panel book">
 
 # 1. 배경지식
 
@@ -162,3 +207,7 @@ A. 둘다 아니고 정합성의 틀 안에서(N) 해석의 자유가 있다고 
 - 장기하의 밤양갱 작사에 숨겨진 디테일을 발견한 이적 \_ [밤양갱 듣고 장기하에게 연락한 이적](https://www.youtube.com/watch?v=PXmsg5zHdFE)
 - 똑같은 것을 다른 측면으로 보는 것이 중요하다.
 - 그래서 개인이 아닌 팀으로, 그리고 팀이 모여 논의하는 것의 장점이 있다.
+
+</div>
+
+[^r1]: 「[밤양갱 듣고 장기하에게 연락한 이적](https://www.youtube.com/watch?v=PXmsg5zHdFE)」, 유튜브.
