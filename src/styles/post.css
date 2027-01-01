@@ -832,9 +832,17 @@ html.dark .prose .book-card {
   font-weight: 500;
 }
 
+/* 카드는 한눈에 보는 것만, 자세한 글은 카드 아래에. 카드 안 글자와 왼쪽을 맞춘다 */
+.prose .book-card ~ p {
+  padding: 0 1.6rem;
+}
+
+.prose .book-card + p {
+  margin-top: 1.8rem;
+}
+
 /* 설정 화면처럼 켜고 끈 줄 */
 .prose .settings {
-  margin-top: 0.8rem;
   padding: 0.25rem 1rem;
   border-radius: 10px;
   background: var(--row);
@@ -882,6 +890,10 @@ html.dark .prose .book-card {
 @media (max-width: 430px) {
   .prose .book-card {
     padding: 0.2rem 1rem;
+  }
+
+  .prose .book-card ~ p {
+    padding: 0 1rem;
   }
 
   .prose .book-card > div {
