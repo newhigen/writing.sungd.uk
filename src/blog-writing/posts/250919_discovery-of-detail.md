@@ -134,8 +134,8 @@ tags:
 
 </div>
 
-[^2]: 『[안다는 착각](/250809_did-i-understand/)』
+[^2]: 『[안다는 착각](/250809_did-i-understand/)』, 니시바야시 가츠히코.
 
-[^3]: 『[INFJ 의사의 병원 일기](/250810_infj-doctor/)』
+[^3]: 『[INFJ 의사의 병원 일기](/250810_infj-doctor/)』, 최은경.
 
 [^9]: 「[There are unknown unknowns](https://en.wikipedia.org/wiki/There_are_unknown_unknowns)」, 위키피디아.

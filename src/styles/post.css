@@ -556,6 +556,27 @@
   font-style: normal;
 }
 
+/* 출처: 제목은 진하게, 지은이는 옅게, 설명은 다음 줄에 */
+.prose .footnotes .src-title,
+.prose .footnotes .src-title a:not([data-footnote-backref]) {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.prose .footnotes .src-by {
+  margin-left: 0.35em;
+  color: var(--text-secondary);
+}
+
+.prose .footnotes .src-note {
+  display: block;
+  color: var(--text-secondary);
+}
+
+.prose .footnotes ol li:has(.src-note) {
+  margin-bottom: 0.5rem;
+}
+
 /* Footnote references */
 .prose [data-footnote-backref] {
   display: none;
@@ -624,6 +645,28 @@ html.dark .prose .footnote-peek {
 
 .prose .footnote-peek * {
   font-size: inherit;
+}
+
+.prose .footnote-peek :is(.src-title, .src-by, .src-note) {
+  display: block;
+}
+
+.prose .footnote-peek .src-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.prose .footnote-peek .src-title a {
+  color: var(--text-primary);
+  text-decoration-color: var(--text-tertiary);
+}
+
+.prose .footnote-peek .src-by {
+  color: var(--text-secondary);
+}
+
+.prose .footnote-peek .src-note {
+  margin-top: 0.45rem;
 }
 
 /* 손가락으로도 눌리게 번호 둘레를 넓힌다 */

@@ -11,6 +11,7 @@ import rehypeCleanup from './src/plugins/rehype-cleanup.mjs'
 import rehypeImageProcessor from './src/plugins/rehype-image-processor.mjs'
 import rehypeCopyCode from './src/plugins/rehype-copy-code.mjs'
 import rehypeAlerts from './src/plugins/rehype-alerts.mjs'
+import rehypeSources from './src/plugins/rehype-sources.mjs'
 import rehypeRaw from 'rehype-raw'
 import remarkTOC from './src/plugins/remark-toc.mjs'
 import remarkRelatable from './src/plugins/remark-relatable.mjs'
@@ -40,7 +41,15 @@ export default defineConfig({
       remarkReadingTime,
       remarkTOC
     ],
-    rehypePlugins: [rehypeKatex, rehypeAlerts, rehypeRaw, rehypeCleanup, rehypeImageProcessor, rehypeCopyCode]
+    rehypePlugins: [
+      rehypeKatex,
+      rehypeAlerts,
+      rehypeRaw,
+      rehypeSources,
+      rehypeCleanup,
+      rehypeImageProcessor,
+      rehypeCopyCode
+    ]
   },
   integrations: [mdx(), sitemap()],
   vite: {
