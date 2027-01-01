@@ -10,31 +10,57 @@ tags:
   - 서평
 ---
 
-# 책에 대하여
+<div class="note-tabs" role="tablist">
+  <button type="button" role="tab" aria-selected="true" data-note="review">서평</button>
+  <button type="button" role="tab" aria-selected="false" data-note="book">책 노트</button>
+</div>
 
-## 인상적인 내용
+<div class="note-panel review">
 
-키워드: 관철(perseverence), 원페이저(one-pager)
+<p class="book-line">안 된다고 하지 않고, 대안을 가져온다.</p>
 
-'내 영역에서는 내가 최고'라는 태도를 가진다.
+<div class="book-figure swap">
+  <p class="head"><span>하지 않는 말</span><span>대신 하는 일</span></p>
+  <p><span>모르겠습니다</span><b>알아보고 답을 가져온다</b></p>
+  <p><span>못 합니다</span><b>할 수 있는 방법을 찾는다</b></p>
+  <p><span>불가능합니다</span><b>어떻게든 대안을 가져온다</b></p>
+</div>
 
-- <hi>전문가: 최고의 실력과 그에 걸맞는 결과</hi>
-- <hi>가만히 있으면 중간 밖에 못간다.</hi>
-- 꼬리에 꼬리를 물어도 (1) 침착하게 (2) 논리적 해결책과 대안을 제시한다. / 자기의 뜻을 관철할 줄 안다.
-- 회의를 철저하게 한다.
-- 안된다고 하지 않고 어떻게든 대안을 가져온다.
+<dl class="book-card">
+  <div>
+    <dt>태도</dt>
+    <dd><strong>내 영역에서는 내가 최고</strong>라는 태도를 가진다.</dd>
+  </div>
+  <div>
+    <dt>소통</dt>
+    <dd>꼬리를 무는 질문에도 침착하게 <strong>논리적인 해결책</strong>을 낸다.</dd>
+  </div>
+  <div>
+    <dt>회의</dt>
+    <dd><strong>문제 정의</strong>부터 확실하게 하고 철저히 준비한다.</dd>
+  </div>
+  <div>
+    <dt>한 장</dt>
+    <dd>복잡한 슬라이드를 간단명료한 <strong>원페이저</strong>로 만든다.</dd>
+  </div>
+</dl>
 
-## 느낀 점
+## 내 생각
 
-Apple은 정말 무섭게 일하는 회사구나. 쉴틈없이에 대해서 빈틈없이 일하는구나.
+애플은 정말 무섭게 일하는 회사구나. 쉴 틈 없는 데다 **빈틈도 없이** 일한다. 주기에 맞춰 나오는 제품 뒤에 이런 치열함이 있었다.
 
-- 주기에 맞춰서 나오는 애플 제품 뒤에는 저런 치열함들이 있구나.
+발표에 대한 지적을 두려워하지 않고, 감정적이지 않게 논리로 방어해 나가는 모습에 중압감이 느껴지면서도 대단하다고 느꼈다.
 
-발표에 대한 지적을 두려워하지 않고, 감성적이지 않으면서, 논리적으로 자신의 발표를 방어해나가는 모습에 중압감이 느껴지면서도, 대단하다고 느껴진다.
+「공격이 최선의 방어다」라는 말에는 갸우뚱했다. 남을 깎는 것보다 **내가 더 잘해지는 것**이 장기적으로 좋지 않을까?
 
-- 정말 책에서 말하는 것처럼 Apple을 1년 업무 강도가 일반 회사의 6년 업무 강도에 맞먹을 것 같다.
+## 기억에 남은 말
 
-# 내용
+- 가만히 있으면 **중간밖에** 못 간다.
+- 경쟁력은 자신의 목표를 달성할 수 있는 능력이다.
+
+</div>
+
+<div class="note-panel book">
 
 ## Apple-er처럼 일하기
 
@@ -257,10 +283,12 @@ Apple 파크는 보안이 삼엄하고 당연하게 여겨진다.
 
 > 공격이 최선의 방어다.「하지만 남을 깎는 것보다 내가 더 잘해지는 것이 장기적으로 좋지 않을까?」
 
-[^simplicity]: [Simplicity is An Advantage but Sadly Complexity Sells Better](https://eugeneyan.com/writing/simplicity/)
+</div>
 
-[^solving]: ['안 돼요'라고 말하지 않는다](https://velog.io/@eddy_song/problem-solver)
+[^simplicity]: 「[Simplicity is An Advantage but Sadly Complexity Sells Better](https://eugeneyan.com/writing/simplicity/)」, Eugene Yan.
 
-[^pragmatic]: 실용주의 사고와 학습
+[^solving]: 「['안 돼요'라고 말하지 않는다](https://velog.io/@eddy_song/problem-solver)」
 
-[^saftey]: [What Google Learned From Its Quest to Build the Perfect Team - The New York Times](https://www.nytimes.com/2016/02/28/magazine/what-google-learned-from-its-quest-to-build-the-perfect-team.html)
+[^pragmatic]: 『[실용주의 사고와 학습](/251115_pragmatic-thinking/)』, 앤디 헌트.
+
+[^safety]: 「[What Google Learned From Its Quest to Build the Perfect Team](https://www.nytimes.com/2016/02/28/magazine/what-google-learned-from-its-quest-to-build-the-perfect-team.html)」, The New York Times.

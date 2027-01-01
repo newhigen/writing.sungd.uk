@@ -16,28 +16,61 @@ book:
   published: 2026-02-22
 ---
 
-# 서평
+<div class="note-tabs" role="tablist">
+  <button type="button" role="tab" aria-selected="true" data-note="review">서평</button>
+  <button type="button" role="tab" aria-selected="false" data-note="book">책 노트</button>
+</div>
 
-## 인상적이었던 내용
+<div class="note-panel review">
 
-- 단순함은 단순하지 않다. 신중하게 다듬어졌고 실질적이며 효과적이다.
-- 환경과 싸우지 말고 이해하기.
-- 비유의 각 요소가 상호작용해야한다.
-- 필요 주도 개발. 기능 = 미래의 부채.
+<p class="book-line">단순함은 단순하지 않다. 신중하게 다듬은 결과다.</p>
 
-## 느낀 점
+<div class="book-figure">
+  <svg viewBox="0 0 340 104" role="img" aria-label="엉킨 선을 다듬어 곧은 선 하나로 만든다">
+    <path d="M6 54 C40 4 70 100 44 78 C10 50 92 2 84 48 C78 96 22 92 52 40 C74 6 128 34 104 66 C86 92 62 64 96 48 C124 36 142 50 168 50" class="line off" />
+    <path d="M168 50 H336" class="line on thick" />
+    <text x="60" y="100" class="m s" text-anchor="middle">복잡하다</text>
+    <text x="172" y="78" class="m s" text-anchor="middle">다듬는다</text>
+    <text x="336" y="78" class="b s" text-anchor="end">단순하다</text>
+  </svg>
+</div>
 
-- 시니어 프로그래머가 생각하는 좋은 소프트웨어 개발이란 이런 요소들이 있구나 알 수 있어서 좋았다.
-  - 마우스를 쓰지 않는 개발 환경에 대해서는 공감이 되지는 않았다.
-  - 코딩에 대한 직접적인 조언도 주어서 좋았다. 예를 들어, 반복된다면 코드에서 데이터를 분리한다.
-- 소프트 스킬에 대해서도 평소에 고민하던 내용들이 있어서 좋았다.
-  - 정보 사일로를 제거하고 지식을 퍼뜨린다.
-  - DWP의 역할이 나와 얼마나 겹치는지는 모르겠지만 이런 역할도 필요하다고 얘기해서 좋았다.
-  - 불필요한 회의를 지양하고, 비유를 잘 활용하는 것이 좋다고 한다.
-- 개인 생산성에 있어서 환경을 최적화하는 것도 공감이 되었다.
-- Exploration and exploitation 딜레마의 아이디어를 하나 더 넣게 되어서 좋았다: 기발함과 실용성을 섞기.
+<dl class="book-card">
+  <div>
+    <dt>환경</dt>
+    <dd>싸우지 말고 <strong>이해</strong>한다.</dd>
+  </div>
+  <div>
+    <dt>기능</dt>
+    <dd>필요할 때 만든다. 기능은 <strong>미래의 부채</strong>다.</dd>
+  </div>
+  <div>
+    <dt>코드</dt>
+    <dd>반복된다면 코드에서 <strong>데이터를 분리</strong>한다.</dd>
+  </div>
+  <div>
+    <dt>비유</dt>
+    <dd>비유의 요소가 <strong>서로 작용</strong>해야 한다.</dd>
+  </div>
+</dl>
 
-# 내용
+## 내 생각
+
+시니어 프로그래머가 생각하는 좋은 소프트웨어 개발이 무엇인지 알 수 있어서 좋았다. 평소에 고민하던 **소프트 스킬**도 있었다. 정보를 퍼뜨리고, 불필요한 회의를 줄이고, 비유를 잘 쓰는 것이다.
+
+환경을 최적화하는 것에도 공감했다. 다만 **마우스를 쓰지 않는 개발 환경**에는 공감이 되지 않았다.
+
+탐색과 활용의 딜레마에 아이디어를 하나 더 얻었다. **기발함과 실용성을 섞는 것.**
+
+## 해 볼 것
+
+- ‘꼭 더 알아 둘 것’과 ‘호기심 가는 것’을 세 가지씩 적기
+- 테스트는 표로 만들기
+- 이상한 느낌이 들면 무시하지 않기
+
+</div>
+
+<div class="note-panel book">
 
 ## 개요
 
@@ -126,10 +159,12 @@ book:
     - (2) '호기심 가는 것들' 목록 각각 만들고 주제를 3가지씩 적기.
   - 탐색 계획 세우기.
 
+</div>
+
 [^1]: 장인의 일은 다른 사람들에게 단순해 보인다.
 
-[^2]: [Simplicity is An Advantage but Sadly Complexity Sells Better](https://eugeneyan.com/writing/simplicity/)
+[^2]: 「[Simplicity is An Advantage but Sadly Complexity Sells Better](https://eugeneyan.com/writing/simplicity/)」, Eugene Yan.
 
-[^3]: [Write Simply](https://www.paulgraham.com/simply.html)
+[^3]: 「[Write Simply](https://www.paulgraham.com/simply.html)」, Paul Graham.
 
-[^4]: [Concise explanations accelerate progress — Steph Ango](https://stephango.com/concise)
+[^4]: 「[Concise explanations accelerate progress](https://stephango.com/concise)」, Steph Ango.

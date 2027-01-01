@@ -10,13 +10,54 @@ tags:
   - 서평
 ---
 
-# 책에 대하여
+<div class="note-tabs" role="tablist">
+  <button type="button" role="tab" aria-selected="true" data-note="review">서평</button>
+  <button type="button" role="tab" aria-selected="false" data-note="book">책 노트</button>
+</div>
 
-미국 현지 미술관 도슨트가 텀블벅 후원을 받아서 쓴 책이다.
+<div class="note-panel review">
 
-모마 미술관에 대한 도슨트북이지만 모마 자체가 근대부터 현대를 아우르는 작품들이 있다보니, 소개를 하면서 근현대 미술사 특히 누구나 이름은 들어본 작가들을 알게되서 좋다.
+<p class="book-line">복잡한 생각을 단순하게 표현한다.</p>
 
-# 책
+<div class="book-figure field">
+  <p>복잡한 사고의<br />단순한 표현</p>
+  <small>마크 로스코의 말</small>
+</div>
+
+<dl class="book-card">
+  <div>
+    <dt>마티스</dt>
+    <dd><strong>단순함</strong>이 메시지를 전하는 가장 강력한 도구다. 전하려는 것은 기쁨이다.</dd>
+  </div>
+  <div>
+    <dt>모네</dt>
+    <dd>대상에 대해 전에 가졌던 생각을 <strong>잊는다</strong>.</dd>
+  </div>
+  <div>
+    <dt>마그리트</dt>
+    <dd>일상의 익숙한 것을 <strong>낯설게</strong> 한다.</dd>
+  </div>
+  <div>
+    <dt>해링</dt>
+    <dd>예술은 <strong>모두</strong>를 위한 것이다.</dd>
+  </div>
+</dl>
+
+## 내 생각
+
+미국 현지 미술관 도슨트가 후원을 받아 쓴 책이다. 모마 미술관이 근대부터 현대까지의 작품을 아우르다 보니, 작품을 따라가며 **누구나 이름은 들어 본 작가들**을 알게 되어 좋았다.
+
+## 기억에 남은 문장
+
+> 단순함은 복잡한 것보다 어려울 수 있다. 단순해지려면 **생각을 명쾌하게 하는 노력**을 기울여야 한다. — 스티브 잡스
+
+> 말로 표현할 수 있다면 그림을 그릴 이유가 없다. — 에드워드 호퍼
+
+> 창의력에는 용기가 필요하다. — 앙리 마티스
+
+</div>
+
+<div class="note-panel book">
 
 ### 고정관념
 
@@ -42,7 +83,7 @@ tags:
 
 \<밤의 창문\>
 
-> 스티브 잡스는 로스코의 "**<emphasis>복잡한 사고의 단순한 표현</emphasis>**"이라는 말에 깊이 공감했다고 한다. ... "단순함은 복잡한 것보다 어려울 수 있다. 단순해지려면 **생각을 명쾌하게 하는 노력**을 기울여야 한다. 그러나 궁극적으로 그 단계에 이르게 되면 태산도 옮길 만큼 가치가 있다. \_ 마크 로스코
+> 스티브 잡스는 로스코의 "<strong>복잡한 사고의 단순한 표현</strong>"이라는 말에 깊이 공감했다고 한다. ... "단순함은 복잡한 것보다 어려울 수 있다. 단순해지려면 **생각을 명쾌하게 하는 노력**을 기울여야 한다. 그러나 궁극적으로 그 단계에 이르게 되면 태산도 옮길 만큼 가치가 있다. \_ 마크 로스코
 
 \<넘버 5 / 넘버 22\>
 
@@ -108,8 +149,10 @@ tags:
 
 <img src="/images/moma-pictures/tuttomondo.jpg" alt="키스 해링 투토몬도" width="200" />
 
-[^1]: [[도서] 모든 것은 예측 가능하다, 2025](https://product.kyobobook.co.kr/detail/S000215101862)
+</div>
 
-[^2]: [[책] 디테일의 발견, 2023]({% post_url 2025-09-19-discovery-of-detail %})
+[^1]: 『[모든 것은 예측 가능하다](https://product.kyobobook.co.kr/detail/S000215101862)』, 톰 치버스.
 
-[^3]: [[책] INFJ 의사의 병원 일기, 2025]({% post_url 2025-08-10-infj-doctor %})
+[^2]: 『[디테일의 발견](/250919_discovery-of-detail/)』, 생각노트.
+
+[^3]: 『[INFJ 의사의 병원 일기](/250810_infj-doctor/)』, 최은경.

@@ -49,26 +49,26 @@ tags:
 - “하나의 주제를 정하고 세 권 이상 읽으면 해당 주제에 대해 어느 정도 식견이 생겨요.”[^1]
 - “If you want to have a deep and balanced understanding of a smaller range of topics … you should read books from the same topic until you reach a point where you get not enough new information (this is often after about 3-5 books for me). Try to pick books that represent different perspectives.”[^12]
 
-[^1]: [[도서] 책 잘 읽는 방법, 김봉진, 2020](https://product.kyobobook.co.kr/detail/S000001899585)
+[^1]: 『[책 잘 읽는 방법](https://product.kyobobook.co.kr/detail/S000001899585)』, 김봉진.
 
-[^2]: [[유튜브] 아직도 책을 꼭 사서 읽는 이유?, 유현준, 2023](https://www.youtube.com/watch?v=RverOA2gM6U)
+[^2]: 「[아직도 책을 꼭 사서 읽는 이유?](https://www.youtube.com/watch?v=RverOA2gM6U)」, 유현준.
 
-[^3]: [[도서] 닥치는 대로 끌리는 대로 오직 재미있게 이동진 독서법, 이동진, 2023](https://product.kyobobook.co.kr/detail/S000061352973)
+[^3]: 『[닥치는 대로 끌리는 대로 오직 재미있게 이동진 독서법](https://product.kyobobook.co.kr/detail/S000061352973)』, 이동진.
 
-[^4]: [[유튜브] 돈과 시간 아깝지 않은 책 고르는 방법, 이동진, 2023](https://www.youtube.com/watch?v=iXXcbxYlVXg)
+[^4]: 「[돈과 시간 아깝지 않은 책 고르는 방법](https://www.youtube.com/watch?v=iXXcbxYlVXg)」, 이동진.
 
-[^5]: [[웹사이트] Goodreads (해외 책 리뷰 사이트)](https://www.goodreads.com/)
+[^5]: 「[Goodreads](https://www.goodreads.com/)」 해외 책 리뷰 사이트.
 
-[^6]: [[도서] 진작 이렇게 책을 읽었더라면, 장경철, 2020](https://product.kyobobook.co.kr/detail/S000001907185)
+[^6]: 『[진작 이렇게 책을 읽었더라면](https://product.kyobobook.co.kr/detail/S000001907185)』, 장경철.
 
-[^7]: [[유튜브] 책 안 읽으니까 무식하지?!ㅋ 에 대한 솔직한 생각 털어보기, 조승연, 2023](https://www.youtube.com/watch?v=i7hILjPRBYo)
+[^7]: 「[책 안 읽으니까 무식하지?!ㅋ 에 대한 솔직한 생각 털어보기](https://www.youtube.com/watch?v=i7hILjPRBYo)」, 조승연.
 
-[^8]: [[유튜브] 책 읽을 때 레전드 꿀팁, 너진똑, 2023](https://www.youtube.com/shorts/DWNLdtk1TcM)
+[^8]: 「[책 읽을 때 레전드 꿀팁](https://www.youtube.com/shorts/DWNLdtk1TcM)」, 너진똑.
 
-[^9]: [[블로그] 책에서 원하는 걸 짧은 시간 만에 얻는 법, 토스 마이루틴 개발자, 2023](https://dwan.kim/problem-oriented-reading/)
+[^9]: 「[책에서 원하는 걸 짧은 시간 만에 얻는 법](https://dwan.kim/problem-oriented-reading/)」, 토스 마이루틴 개발자.
 
-[^10]: [[블로그] 1시간 만에 한 권을 읽을 수 있는 POR 독서법, 토스 UX Lead, 2023](https://brunch.co.kr/@thinkaboutlove/406)
+[^10]: 「[1시간 만에 한 권을 읽을 수 있는 POR 독서법](https://brunch.co.kr/@thinkaboutlove/406)」, 토스 UX Lead.
 
-[^11]: [[유튜브] 빠르게 성장하고 싶은 주니어 개발자를 위한 소프트 스킬 5가지, 임희진 TOSS Foundation Leader, 2024](https://www.youtube.com/watch?v=JyAiWo4ghVg)
+[^11]: 「[빠르게 성장하고 싶은 주니어 개발자를 위한 소프트 스킬 5가지](https://www.youtube.com/watch?v=JyAiWo4ghVg)」, 임희진 TOSS Foundation Leader.
 
-[^12]: [[웹사이트] Is it better to read one book on a subject or many books on that subject?, 2021](https://www.reddit.com/r/books/comments/m8r2wv/is_it_better_to_read_one_book_on_a_subject_or/)
+[^12]: 「[Is it better to read one book on a subject or many books on that subject?](https://www.reddit.com/r/books/comments/m8r2wv/is_it_better_to_read_one_book_on_a_subject_or/)」, r/books.

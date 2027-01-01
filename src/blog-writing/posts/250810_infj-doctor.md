@@ -10,15 +10,74 @@ tags:
   - 서평
 ---
 
-# 소개
+<div class="note-tabs" role="tablist">
+  <button type="button" role="tab" aria-selected="true" data-note="review">서평</button>
+  <button type="button" role="tab" aria-selected="false" data-note="book">책 노트</button>
+</div>
 
-## 책에 대하여
+<div class="note-panel review">
 
-병원에서 일하는 여러 순간들 속에서 느껴지는 생각들을 적어낸 책이다. 수술하는 의사들, 진단받은 환자들, 인생, 전문성, 건강검진, 힘든 순간들의 고뇌, 의미 등이 담겨있다.
+<p class="book-line">되돌릴 수 없어 무거운 만큼, 만들어 내는 가치도 크다.</p>
 
-## 느낀 점
+<div class="book-figure">
+  <svg viewBox="0 0 340 132" role="img" aria-label="되돌릴 수 없는 일은 무게도 가치도 크다">
+    <text x="0" y="13" class="m" text-anchor="start">되돌릴 수 있는 일</text>
+    <text x="0" y="37" class="m s" text-anchor="start">무게</text>
+    <rect x="36" y="28" width="60" height="10" rx="5" class="off" />
+    <text x="0" y="56" class="m s" text-anchor="start">가치</text>
+    <rect x="36" y="47" width="60" height="10" rx="5" class="off" />
+    <text x="0" y="85" class="b" text-anchor="start">되돌릴 수 없는 일</text>
+    <text x="0" y="109" class="m s" text-anchor="start">무게</text>
+    <rect x="36" y="100" width="304" height="10" rx="5" class="off" />
+    <text x="0" y="128" class="m s" text-anchor="start">가치</text>
+    <rect x="36" y="119" width="304" height="10" rx="5" class="on" />
+  </svg>
+</div>
 
-처음에는 INFJ이면서(특히 -T까지 동일) 의료 업계에 종사하는 사람의 생각이 비슷한지 궁금했다. 그래서 책을 읽으니 공감되는 INFJ 모먼트들이 여럿 나와서 좋았고 그보다 인생에 대한 생각과 본받고 싶은 직업관을 알게 되어서 더 좋았다.
+<dl class="book-card">
+  <div>
+    <dt>일</dt>
+    <dd>무수한 <strong>디테일</strong>에 대한 관심이 큰 그림을 완성한다.</dd>
+  </div>
+  <div>
+    <dt>인생</dt>
+    <dd>평범함 속에서 의미를 찾고, 끝없이 <strong>균형</strong>을 찾는다.</dd>
+  </div>
+  <div>
+    <dt>관계</dt>
+    <dd>서로의 관점을 이해하고 <strong>존중</strong>한다.</dd>
+  </div>
+  <div>
+    <dt>건강</dt>
+    <dd>더하는 것만큼 <strong>그만두는 것</strong>도 중요하다.</dd>
+  </div>
+</dl>
+
+## 내 생각
+
+처음에는 나와 같은 INFJ이면서 의료 업계에서 일하는 사람의 생각이 궁금했다. 공감되는 순간이 여럿 있었고, 그보다 인생에 대한 생각과 **본받고 싶은 직업관**을 알게 되어 더 좋았다.
+
+장면마다 진심이 닿았다는 **행복감**과 실제로 환자를 치료한 **성취감**이 뒤섞여 느껴진다.
+
+## 공감한 INFJ의 순간
+
+- 일상의 소소함에 의미를 부여한다.
+- 환자의 표정 하나, 말투 하나도 곱씹는다.
+- 불확실한 상황이 이어지는 것을 참기 어려워한다. 영화도 결말을 보고 나면 마음이 편하다.
+
+## 기억에 남은 문장
+
+> 사람들은 당신이 무슨 말을 했는지, 어떤 행동을 했는지 잊을 것이다. 하지만 당신이 그들에게 **어떤 감정을 느끼게 했는지**는 절대 잊지 않을 것이다. — 마야 안젤루
+
+> 늙어감은 선택이 아니지만, 어떻게 늙어갈지는 선택이다.
+
+## 아직 남은 질문
+
+- 미래의 건강을 위해 **지금** 무엇을 할까?
+
+</div>
+
+<div class="note-panel book">
 
 # INFJ
 
@@ -135,20 +194,22 @@ INFJ는 의미 있는 해결책과 완결성을 추구한다.<br> 그래서 <emp
 
 불확실성 속에서도 꾸준히 노력하면 시간이 지나 결과가 드러날 것이다.[^7]<sup>(장기간 지나 드러난 재능)</sup>
 
-[^1]: [[도서] 80:20 학습법, 피터 홀린스, 2023](https://product.kyobobook.co.kr/detail/S000215553249)
+</div>
 
-[^2]: [[웹사이트] Moral Decision-Making Under Uncertainty, Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/moral-decision-uncertainty/)
+[^1]: 『[80&#58;20 학습법](https://product.kyobobook.co.kr/detail/S000215553249)』, 피터 홀린스.
 
-[^3]: [[도서] 안다는 착각, 니시바야시 가츠히코, 2005]({% post_url 2025-08-09-did-i-understand %})
+[^2]: 「[Moral Decision-Making Under Uncertainty](https://plato.stanford.edu/entries/moral-decision-uncertainty/)」, Stanford Encyclopedia of Philosophy.
 
-[^4]: [생각] 경험 + 지식 = 숙련, 2025
+[^3]: 『[안다는 착각](/250809_did-i-understand/)』, 니시바야시 가츠히코.
 
-[^5]: [[도서] 실용주의 사고와 학습, 앤디 헌트, 1999](https://product.kyobobook.co.kr/detail/S000001766246)
+[^4]: 「[경험 + 지식 = 숙련](/experience-and-knowledge/)」
 
-[^6]: [[도서] 왜 나는 항상 결심만 할까, 켈리 맥고니걸, 2012](https://product.kyobobook.co.kr/detail/S000000733034)
+[^5]: 『[실용주의 사고와 학습](/251115_pragmatic-thinking/)』, 앤디 헌트.
 
-[^7]: [[도서] 달리기를 말할 때 내가 하고 싶은 이야기, 무라카미 하루키, 2008]({% post_url 2025-08-12-running-story %})
+[^6]: 『[왜 나는 항상 결심만 할까?](https://product.kyobobook.co.kr/detail/S000000733034)』, 켈리 맥고니걸.
 
-[^8]: [[블로그] 'Layers of cheese' \_ The Swiss Cheese Model for Quality Engineering, Imran Qureshi, Medium, 2023](https://medium.com/slalom-build/the-swiss-cheese-model-for-quality-engineering-ba05d26feb7e)
+[^7]: 『[달리기를 말할 때 내가 하고 싶은 이야기](/250812_running-story/)』, 무라카미 하루키.
+
+[^8]: 「[The Swiss Cheese Model for Quality Engineering](https://medium.com/slalom-build/the-swiss-cheese-model-for-quality-engineering-ba05d26feb7e)」, Imran Qureshi. Layers of cheese.
 
 [^9]: 평온을 비는 기도, 라인홀드 니버

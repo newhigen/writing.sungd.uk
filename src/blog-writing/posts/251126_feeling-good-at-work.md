@@ -110,30 +110,30 @@ tags:
 
 놓지 않은 구름 같은 꿈에 현실적인 노력을 채워간다면 언젠간 만져지라리는 것을.
 
-[^workwell]: [도서] 일을 잘한다는 것
+[^workwell]: 『[일을 잘한다는 것](/251124_good-at-work/)』, 야마구치 슈, 구스노키 켄.
 
-[^why-decide]: [도서] 왜 나는 항상 결심만 할까?
+[^why-decide]: 『[왜 나는 항상 결심만 할까?](https://product.kyobobook.co.kr/detail/S000000733034)』, 켈리 맥고니걸.
 
-[^no-perfect-choice]: [도서] 완벽한 선택은 없다
+[^no-perfect-choice]: 『[완벽한 선택은 없다](https://product.kyobobook.co.kr/detail/S000216497148)』, 안도 고다이.
 
-[^pragmatic-learning]: [도서] 실용주의 사고와 학습
+[^pragmatic-learning]: 『[실용주의 사고와 학습](/251115_pragmatic-thinking/)』, 앤디 헌트.
 
-[^lean-sw]: [도서] 린 소프트웨어 개발
+[^lean-sw]: 『[린 소프트웨어 개발](/251115_lean-sw-dev/)』, 메리 포펜딕, 톰 포펜딕.
 
-[^grow-together]: [도서] 함께 자라기 (김창준, 2018)
+[^grow-together]: 『[함께 자라기](/250908_grow-together/)』, 김창준.
 
-[^track]: [도서] 자기만의 트랙
+[^track]: 『자기만의 트랙』
 
-[^tech-resume]: [도서] The Tech Resume Inside Out
+[^tech-resume]: 『The Tech Resume Inside Out』
 
-[^brag-doc]: [글] Get your work recognized: write a brag document
+[^brag-doc]: 「Get your work recognized: write a brag document」
 
-[^gtd]: [도서] Getting Things Done
+[^gtd]: 『Getting Things Done』
 
-[^fake-senior]: [글] [시니어처럼 보이고 싶은 주니어 - 인지적 편향 부수기 (2)](https://newhigen.github.io/fake-senior-junior/)
+[^fake-senior]: 「[시니어처럼 보이고 싶은 주니어 - 인지적 편향 부수기 (2)](/fake-senior-junior/)」
 
-[^ten-thousand-hours]: [도서] 1만 시간의 재발견
+[^ten-thousand-hours]: 『[1만 시간의 재발견](https://product.kyobobook.co.kr/detail/S000001892497)』, 안데르스 에릭슨.
 
-[^about-perfect]: [도서] 완벽에 관하여
+[^about-perfect]: 『완벽에 관하여』
 
-[^best-judgement]: [영상] 토스 대표 이승건, 속도 vs 마음가짐 - YouTube
+[^best-judgement]: 「토스 대표 이승건, 속도 vs 마음가짐」, 유튜브.

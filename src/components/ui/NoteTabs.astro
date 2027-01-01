@@ -14,5 +14,14 @@
       })
     )
   }
+  // 목차나 각주가 가리키는 자리가 닫힌 탭 안이면 그 탭부터 연다
+  function openTabOf(e: MouseEvent) {
+    const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]')
+    const panel = link && document.getElementById(decodeURIComponent(link.hash.slice(1)))?.closest('.note-panel')
+    if (!panel) return
+    const name = panel.classList.contains('book') ? 'book' : 'review'
+    document.querySelector<HTMLButtonElement>(`.note-tabs button[data-note='${name}'][aria-selected='false']`)?.click()
+  }
+  document.addEventListener('click', openTabOf, { capture: true })
   document.addEventListener('astro:page-load', initNoteTabs)
 </script>

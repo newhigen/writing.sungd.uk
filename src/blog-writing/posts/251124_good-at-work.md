@@ -11,15 +11,66 @@ tags:
   - 서평
 ---
 
-# 총평
+<div class="note-tabs" role="tablist">
+  <button type="button" role="tab" aria-selected="true" data-note="review">서평</button>
+  <button type="button" role="tab" aria-selected="false" data-note="book">책 노트</button>
+</div>
 
-직관과 동일하지는 않지만 비슷한 개념으로 감각(Sense)이 있고, 일을 잘하는데 중요하다.
+<div class="note-panel review">
 
-일을 잘한다는 것은 성과를 낸다는 것이고, 기술도 중요하지만 최고의 성과를 내기 위해 감각이 어떻게 중요한지 말한다.
+<p class="book-line">기술만으로는 부족하다. 최고의 성과는 감각에서 나온다.</p>
 
-'일을 잘한다는 것' 자체를 논하는 내용이여서 일과 관련해서 좋은 해석들이 있다.
+<div class="book-figure">
+  <svg viewBox="0 0 340 70" role="img" aria-label="기술로는 중간까지 가고 감각이 최고의 성과까지 데려간다">
+    <text x="0" y="13" class="m" text-anchor="start">기술</text>
+    <text x="206" y="13" class="b" text-anchor="start">감각</text>
+    <rect x="0" y="24" width="200" height="18" rx="9" class="off" />
+    <rect x="206" y="24" width="134" height="18" rx="9" class="on" />
+    <text x="200" y="64" class="m s" text-anchor="end">기술만으로는 여기까지</text>
+    <text x="340" y="64" class="b s" text-anchor="end">최고의 성과</text>
+  </svg>
+</div>
 
-일본 경제의 관점이 있다는 느낌도 있긴 하다.
+<dl class="book-card">
+  <div>
+    <dt>일을 잘한다</dt>
+    <dd><strong>성과</strong>를 낸다. 이 사람이라면 해결해 줄 거라는 신뢰를 받는다.</dd>
+  </div>
+  <div>
+    <dt>감각</dt>
+    <dd><strong>전체를 보고</strong> 무엇을 할지 안다.</dd>
+  </div>
+  <div>
+    <dt>순서</dt>
+    <dd>일 자체보다 <strong>순서</strong>가 큰 차이를 낸다.</dd>
+  </div>
+  <div>
+    <dt>시작</dt>
+    <dd>일단 그 일을 <strong>좋아하는 것</strong>이 중요하다.</dd>
+  </div>
+</dl>
+
+## 내 생각
+
+직관과 똑같지는 않지만 비슷한 **감각**(Sense)이 일을 잘하는 데 왜 중요한지 말한다. 일을 잘한다는 것 자체를 이야기해서 좋은 해석이 많다.
+
+목적을 잊고 기술 단련에만 집중하는 경우가 많다고 한다. **지금의 나는 어떨까?**
+
+스포츠형에서 예술형으로 간다는 비즈니스 이야기는 일본의 상황에 맞는 것이 아닐까 싶기도 하다.
+
+## 기억에 남은 말
+
+- 작업을 잘하는 것과 일을 잘하는 것은 다르다.
+- 정답이 넘칠 때는 감각이 중요하다.
+- 추상적인 이해만큼 실용적인 것이 없다.
+
+## 아직 남은 질문
+
+- 비용을 줄이는 엔지니어링을 하려면, 어디서 비용이 나올까?
+
+</div>
+
+<div class="note-panel book">
 
 # 개요
 
@@ -153,16 +204,18 @@ tags:
 
 자신에게 조차 재미가 없으면 남들에게도.
 
-[^track]: 자기만의 트랙
+</div>
 
-[^10k]: 1만 시간의 재발견
+[^track]: 『자기만의 트랙』
 
-[^grow]: 함께 자라기
+[^10k]: 『[1만 시간의 재발견](https://product.kyobobook.co.kr/detail/S000001892497)』, 안데르스 에릭슨.
+
+[^grow]: 『[함께 자라기](/250908_grow-together/)』, 김창준.
 
 [^dots]: Connecting the Dots
 
-[^pragmatic]: 실용주의 사고와 학습
+[^pragmatic]: 『[실용주의 사고와 학습](/251115_pragmatic-thinking/)』, 앤디 헌트.
 
-[^decision]: 왜 나는 항상 결심만 할까?
+[^decision]: 『[왜 나는 항상 결심만 할까?](https://product.kyobobook.co.kr/detail/S000000733034)』, 켈리 맥고니걸.
 
 [^enjoy]: 커리어의 과정을 즐기는 - 페이커
