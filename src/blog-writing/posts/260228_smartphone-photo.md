@@ -9,6 +9,10 @@ tags:
   - 서평
 description: ''
 category: 책
+book:
+  author: 담이
+  publisher: 빌리버튼
+  published: 2024-06-10
 ---
 
 ## 느낀 점

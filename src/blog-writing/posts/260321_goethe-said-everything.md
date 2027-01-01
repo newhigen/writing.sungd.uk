@@ -9,6 +9,11 @@ tags:
   - 100일글쓰기챌린지
 description: ''
 category: 책
+book:
+  author: 스즈키 유이
+  translator: 이지수
+  publisher: 리프
+  published: 2025-11-18
 ---
 
 ## 이 책을 고른 이유

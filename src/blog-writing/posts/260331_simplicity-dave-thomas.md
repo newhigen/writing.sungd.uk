@@ -9,6 +9,11 @@ tags:
   - 서평
 description: ''
 category: 책
+book:
+  author: 데이비드 토머스
+  translator: 이민석
+  publisher: 한빛미디어
+  published: 2026-02-22
 ---
 
 # 서평

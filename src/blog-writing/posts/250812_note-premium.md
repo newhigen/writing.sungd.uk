@@ -2,6 +2,10 @@
 title: 노트의 품격
 pubDate: 2025-08-12
 category: 책
+book:
+  author: 이재영
+  publisher: 푸른들녘
+  published: 2018-07-23
 tags:
   - 서평
 ---

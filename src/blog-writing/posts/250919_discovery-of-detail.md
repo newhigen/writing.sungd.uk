@@ -2,6 +2,10 @@
 title: 디테일의 발견
 pubDate: 2025-09-19
 category: 책
+book:
+  author: 생각노트
+  publisher: 위즈덤하우스
+  published: 2023-02-15
 tags:
   - 서평
 ---

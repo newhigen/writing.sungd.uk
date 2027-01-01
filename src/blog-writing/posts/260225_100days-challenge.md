@@ -10,6 +10,11 @@ tags:
   - 글쓰기
 description: ''
 category: 책
+book:
+  author: 오츠카 아미
+  translator: 류두진
+  publisher: 인사이트
+  published: 2025-07-21
 ---
 
 ## 책에 대하여

@@ -2,6 +2,10 @@
 title: 함께 자라기
 pubDate: 2025-09-08
 category: 책
+book:
+  author: 김창준
+  publisher: 인사이트
+  published: 2018-11-30
 tags:
   - 서평
 ---

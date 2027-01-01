@@ -9,6 +9,10 @@ tags:
   - 서평
 description: ''
 category: 책
+book:
+  author: 한기용
+  publisher: 이오스튜디오
+  published: 2024-02-28
 ---
 
 # 서평

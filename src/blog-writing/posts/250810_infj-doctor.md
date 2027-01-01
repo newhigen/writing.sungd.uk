@@ -2,6 +2,10 @@
 title: INFJ 의사의 병원 일기
 pubDate: 2025-08-10
 category: 책
+book:
+  author: 최은경
+  publisher: 에스에스엘티
+  published: 2025-07-15
 tags:
   - 서평
 ---

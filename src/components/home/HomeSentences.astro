@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content'
-import { isoDate } from '@/utils/home'
+import { dotMonth, isoDate } from '@/utils/home'
 
 interface Props {
   posts: CollectionEntry<'posts'>[]
@@ -17,9 +17,10 @@ const rows = posts.map((post, i) => {
   return {
     post,
     iso,
-    month: iso.slice(0, 7),
+    month: dotMonth(post.data.pubDate),
     monthStart: iso.slice(0, 7) !== prev,
-    day: iso.slice(8),
+    // 한 자리 날은 0 대신 빈칸으로 채워 「일」 자리를 맞춘다
+    day: iso.slice(8).replace(/^0/, '\u00a0'),
     memo: post.data.category === '책' ? memos++ : -1
   }
 })
@@ -33,7 +34,7 @@ const rest = rows.length - tail
         <>
           {monthStart && (
             <li class="mh" hidden={i >= tail}>
-              # {month.replace('-', '.')}
+              # {month}
             </li>
           )}
           <li hidden={i >= tail}>

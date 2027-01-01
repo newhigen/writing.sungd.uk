@@ -10,6 +10,10 @@ tags:
   - 글쓰기
 description: ''
 category: 책
+book:
+  author: 장은하
+  publisher: 푸른사상
+  published: 2021-11-22
 ---
 
 ## 책에 대해여

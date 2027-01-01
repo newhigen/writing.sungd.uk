@@ -2,6 +2,11 @@
 title: 커리어 스킬
 pubDate: 2025-12-10
 category: 책
+book:
+  author: 존 손메즈
+  translator: 이미령
+  publisher: 길벗
+  published: 2019-04-10
 tags:
   - 서평
 ---

@@ -16,13 +16,13 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 import KindTitle from '@/components/ui/KindTitle.astro'
 
 import { themeConfig } from '@/config'
+import { dotDate, dotMonth } from '@/utils/home'
 import covers from '@/data/book-covers.json'
 
 const { title, pubDate, toc, category, book, more = [] } = Astro.props as PostLayoutProps
 
 const postSlug = Astro.url.pathname.split('/').filter(Boolean).pop() || ''
 const cover = book ? (covers as Record<string, string>)[title] : undefined
-const dot = (d: Date) => d.toISOString().slice(0, 10).replaceAll('-', '.')
 const ogImage = `/open-graph/${postSlug}.png`
 ---
 
@@ -56,12 +56,12 @@ const ogImage = `/open-graph/${postSlug}.png`
                   <dd>{book.publisher}</dd>
                   <dt>출판일</dt>
                   <dd>
-                    <time datetime={book.published.toISOString().slice(0, 10)}>{dot(book.published)}</time>
+                    <time datetime={book.published.toISOString().slice(0, 10)}>{dotDate(book.published)}</time>
                   </dd>
                 </dl>
               ) : (
                 <div class="date">
-                  <time datetime={pubDate.toISOString()}>{dot(pubDate)}</time>
+                  <time datetime={pubDate.toISOString()}>{dotDate(pubDate)}</time>
                 </div>
               )
             }
@@ -80,9 +80,7 @@ const ogImage = `/open-graph/${postSlug}.png`
               {more.map((p) => (
                 <li>
                   <a href={`/${p.id}/`}>
-                    <time datetime={p.pubDate.toISOString()}>
-                      {p.pubDate.toISOString().slice(0, 7).replace('-', '.')}
-                    </time>
+                    <time datetime={p.pubDate.toISOString()}>{dotMonth(p.pubDate)}</time>
                     <span class="t">
                       <KindTitle title={p.title} review={p.review} />
                     </span>

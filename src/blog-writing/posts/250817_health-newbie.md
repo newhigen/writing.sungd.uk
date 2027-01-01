@@ -2,6 +2,10 @@
 title: 헬스는 쪼렙입니다만
 pubDate: 2025-08-17
 category: 책
+book:
+  author: 수피
+  publisher: 한문화
+  published: 2023-01-05
 tags:
   - 서평
 ---

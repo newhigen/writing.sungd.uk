@@ -8,6 +8,11 @@ tags:
   - 100일글쓰기챌린지
 description: ''
 category: 책
+book:
+  author: 무라카미 하루키
+  translator: 김진욱
+  publisher: 문학사상
+  published: 2024-06-10
 ---
 
 # 서평

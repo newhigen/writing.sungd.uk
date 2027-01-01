@@ -2,6 +2,10 @@
 title: 단 한 번의 삶
 pubDate: 2025-08-10
 category: 책
+book:
+  author: 김영하
+  publisher: 복복서가
+  published: 2025-04-06
 tags:
   - 서평
 ---
