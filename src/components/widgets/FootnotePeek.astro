@@ -1,0 +1,93 @@
+---
+// 각주가 달린 문장에 올리면 출처를 번호 아래에 작게 띄운다. 폰에서는 번호를 누르면 뜬다
+---
+
+<script>
+  function initFootnotePeek() {
+    const article = document.querySelector<HTMLElement>('.prose .content')
+    const refs = Array.from(article?.querySelectorAll<HTMLAnchorElement>('[data-footnote-ref]') ?? [])
+    if (!article || !refs.length) return
+
+    const box = document.createElement('div')
+    box.className = 'footnote-peek'
+    box.id = 'footnote-peek'
+    box.setAttribute('role', 'tooltip')
+    box.hidden = true
+    article.append(box)
+
+    let timer = 0
+    let current: HTMLAnchorElement | null = null
+
+    const hide = () => {
+      clearTimeout(timer)
+      box.hidden = true
+      current?.setAttribute('aria-describedby', 'footnote-label')
+      current = null
+    }
+    const later = (fn: () => void, ms: number) => {
+      clearTimeout(timer)
+      timer = window.setTimeout(fn, ms)
+    }
+    const show = (ref: HTMLAnchorElement) => {
+      clearTimeout(timer)
+      if (current === ref) return
+      const note = document.getElementById(ref.hash.slice(1))?.querySelector('p')
+      if (!note) return
+      hide()
+      const copy = note.cloneNode(true) as HTMLElement
+      copy.querySelectorAll('[data-footnote-backref]').forEach((a) => a.remove())
+      box.replaceChildren(...copy.childNodes)
+      box.hidden = false
+      current = ref
+      ref.setAttribute('aria-describedby', box.id)
+
+      const at = ref.getBoundingClientRect()
+      const base = article.getBoundingClientRect()
+      const left = at.left + at.width / 2 - base.left - box.offsetWidth / 2
+      // 읽던 문장을 가리지 않게 아래에, 화면 아래가 모자라면 위에
+      const below = at.bottom + 6
+      const fits = below + box.offsetHeight < window.innerHeight - 8
+      box.style.left = `${Math.max(0, Math.min(left, base.width - box.offsetWidth))}px`
+      box.style.top = `${(fits ? below : at.top - box.offsetHeight - 6) - base.top}px`
+    }
+
+    box.addEventListener('pointerenter', () => clearTimeout(timer))
+    box.addEventListener('pointerleave', () => later(hide, 200))
+
+    refs.forEach((ref) => {
+      // 한 줄이나 인용에 각주가 하나면 그 문장 어디에 올려도 뜬다
+      const line = ref.closest<HTMLElement>('li, blockquote')
+      const area = line && line.querySelectorAll('[data-footnote-ref]').length === 1 ? line : ref
+      area.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') later(() => show(ref), 150)
+      })
+      area.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'mouse') later(hide, 200)
+      })
+      ref.addEventListener('focus', () => ref.matches(':focus-visible') && show(ref))
+      ref.addEventListener('blur', () => later(hide, 200))
+    })
+
+    let touch = false
+    const abort = new AbortController()
+    const { signal } = abort
+    document.addEventListener('pointerdown', (e) => (touch = e.pointerType !== 'mouse'), { signal, capture: true })
+    document.addEventListener(
+      'click',
+      (e) => {
+        const target = e.target as Element
+        const ref = target.closest<HTMLAnchorElement>('[data-footnote-ref]')
+        if (ref && touch) {
+          e.preventDefault()
+          e.stopPropagation()
+          if (current === ref) hide()
+          else show(ref)
+        } else if (!box.contains(target)) hide()
+      },
+      { signal, capture: true }
+    )
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && hide(), { signal })
+    document.addEventListener('astro:before-swap', () => abort.abort(), { once: true })
+  }
+  document.addEventListener('astro:page-load', initFootnotePeek)
+</script>

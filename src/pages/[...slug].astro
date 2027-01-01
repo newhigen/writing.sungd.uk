@@ -20,7 +20,8 @@ const post = Astro.props
 const { Content, headings, remarkPluginFrontmatter } = await render(post)
 
 const readingTime = remarkPluginFrontmatter.readingTime
-const toc = headings
+// 탭으로 나눈 서평은 짧아서 목차를 두지 않는다
+const toc = (post.body?.includes('class="note-tabs"') ? [] : headings)
   .filter((h) => h.depth <= 3 && h.text.toLowerCase() !== 'footnotes')
   .map((h, index) => ({ level: h.depth, text: h.text, id: h.slug, index }))
 

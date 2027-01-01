@@ -106,7 +106,7 @@ tags:
 16. 장 미셸 바스키아 (낙서 보듯이 느끼는 대로)
 17. 이중섭 #은지화
 
-<img src="./assets/tuttomondo.jpg" alt="키스 해링 투토몬도" width="200" />
+<img src="/images/moma-pictures/tuttomondo.jpg" alt="키스 해링 투토몬도" width="200" />
 
 [^1]: [[도서] 모든 것은 예측 가능하다, 2025](https://product.kyobobook.co.kr/detail/S000215101862)
 
