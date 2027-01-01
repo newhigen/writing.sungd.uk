@@ -97,8 +97,8 @@ const rest = months.filter((m) => m.hidden).reduce((n, m) => n + m.rows.length, 
     --card: #fffefa;
     --tab: 5rem;
     position: relative;
-    margin: 2.7rem 0 0;
-    padding: 0.85rem 1.35rem 0.8rem;
+    margin: 2.4rem 0 0;
+    padding: 0.65rem 1.35rem;
     border-radius: 8px;
     background: var(--card);
     box-shadow: 0 1px 5px rgba(80, 65, 35, 0.13);
@@ -107,6 +107,11 @@ const rest = months.filter((m) => m.hidden).reduce((n, m) => n + m.rows.length, 
   :global(html.dark) .month {
     --card: #2d2a25;
     box-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
+  }
+
+  /* 첫 카드는 명령 줄에 바짝 붙인다 */
+  .month:first-child {
+    margin-top: 1.8rem;
   }
 
   .month[hidden] {
@@ -194,7 +199,7 @@ const rest = months.filter((m) => m.hidden).reduce((n, m) => n + m.rows.length, 
 
   @media (max-width: 430px) {
     .month {
-      padding: 0.7rem 0.9rem 0.65rem;
+      padding: 0.55rem 0.9rem;
     }
 
     a {
