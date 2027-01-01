@@ -594,6 +594,49 @@
   color: var(--text-primary);
 }
 
+/* 각주 미리 보기 */
+.prose .content {
+  position: relative;
+}
+
+.prose .footnote-peek {
+  position: absolute;
+  z-index: 5;
+  width: max-content;
+  max-width: min(20rem, 100%);
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  background: #fffdf6;
+  box-shadow: 0 3px 14px rgba(60, 45, 20, 0.28);
+  color: var(--text-primary);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.prose .footnote-peek[hidden] {
+  display: none;
+}
+
+html.dark .prose .footnote-peek {
+  background: #37332c;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.5);
+}
+
+.prose .footnote-peek * {
+  font-size: inherit;
+}
+
+/* 손가락으로도 눌리게 번호 둘레를 넓힌다 */
+.prose [data-footnote-ref] {
+  position: relative;
+}
+
+.prose [data-footnote-ref]::after {
+  content: '';
+  position: absolute;
+  inset: -0.8rem;
+}
+
 /* Footnote highlight animation */
 .prose .footnotes li.footnote-highlight,
 .prose sup.footnote-highlight,

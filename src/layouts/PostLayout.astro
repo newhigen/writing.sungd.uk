@@ -2,6 +2,7 @@
 import '@/styles/global.css'
 import type { PostLayoutProps } from '@/types'
 import FootnoteScroll from '@/components/widgets/FootnoteScroll.astro'
+import FootnotePeek from '@/components/widgets/FootnotePeek.astro'
 import BaseHead from '@/components/layout/BaseHead.astro'
 import DrawerFrame from '@/components/layout/DrawerFrame.astro'
 import PostToc from '@/components/ui/PostToc.astro'
@@ -95,6 +96,7 @@ const ogImage = `/open-graph/${postSlug}.png`
     </div>
     <ImageOptimizer />
     <FootnoteScroll />
+    <FootnotePeek />
     <CopyCode />
     <NoteTabs />
     <GitHubCard />
