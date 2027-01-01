@@ -1,14 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <style>
-    /* 여는 따옴표 둘 — 남의 말을 옮기고 내 말을 얹는 자리.
-       밤 판에서는 초록이 가라앉아 한 단 밝게 든다 */
-    .a { fill: #2f6b52 }
-    .b { fill: #8fb8a4 }
-    @media (prefers-color-scheme: dark) {
-      .a { fill: #4f9a76 }
-      .b { fill: #a8cbb8 }
-    }
-  </style>
-  <path class="a" d="M5 20 Q5 10 13 8 L13 12 Q9 13 9 17 L13 17 L13 24 L5 24 Z"/>
-  <path class="b" d="M19 20 Q19 10 27 8 L27 12 Q23 13 23 17 L27 17 L27 24 L19 24 Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="22" y="4.5" width="8.5" height="6" rx="1.6" fill="#f7cf46"/><rect x="22" y="13" width="8.5" height="6" rx="1.6" fill="#f07f4a"/><rect x="22" y="21.5" width="8.5" height="6" rx="1.6" fill="#2fa892"/><rect x="2.5" y="2" width="22.5" height="28" rx="2.6" fill="#3a6ff0"/><path d="M5.1 2H7.5V30H5.1q-2.6 0 -2.6 -2.6V4.6q0 -2.6 2.6 -2.6z" fill="#2450bd"/></svg>
