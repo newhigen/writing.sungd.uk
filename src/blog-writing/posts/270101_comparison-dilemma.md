@@ -1,6 +1,6 @@
 ---
 pubDate: 2027-01-01
-title: 비교의 딜레마
+title: 잘한다는 것과 비교의 역할
 slug: comparison-dilemma
 featured: false
 draft: false
